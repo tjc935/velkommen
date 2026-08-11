@@ -1,0 +1,1702 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Welcome to our room at Egmont</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A62C61'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23fff' text-anchor='middle'%3ES%26amp;I%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper:   #F1F4EE;
+    --card:    #FFFFFF;
+    --ink:     #1E241C;
+    --ink-soft:#5A6356;
+    --line:    #D8DFD3;
+    --door:    #A62C61;
+    --door-ink:#FFFFFF;
+    --oak:     #8C6021;
+    --mint:    #CFDCC8;
+    --shadow:  0 1px 2px rgba(30,36,28,.06), 0 8px 24px -12px rgba(30,36,28,.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:   #12160F;
+      --card:    #1B2018;
+      --ink:     #E9ECE3;
+      --ink-soft:#9DA895;
+      --line:    #2F372B;
+      --door:    #EC6F9E;
+      --door-ink:#1E0C14;
+      --oak:     #D3A05E;
+      --mint:    #2B3527;
+      --shadow:  0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:   #12160F;
+    --card:    #1B2018;
+    --ink:     #E9ECE3;
+    --ink-soft:#9DA895;
+    --line:    #2F372B;
+    --door:    #EC6F9E;
+    --door-ink:#1E0C14;
+    --oak:     #D3A05E;
+    --mint:    #2B3527;
+    --shadow:  0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+  :root[data-theme="light"] {
+    --paper:   #F1F4EE;
+    --card:    #FFFFFF;
+    --ink:     #1E241C;
+    --ink-soft:#5A6356;
+    --line:    #D8DFD3;
+    --door:    #A62C61;
+    --door-ink:#FFFFFF;
+    --oak:     #8C6021;
+    --mint:    #CFDCC8;
+    --shadow:  0 1px 2px rgba(30,36,28,.06), 0 8px 24px -12px rgba(30,36,28,.22);
+  }
+
+  :root {
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --col: 33rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.in-tour { overflow: hidden; }
+
+  img { max-width: 100%; display: block; }
+
+  /* ============ topbar ============ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: .35rem max(.75rem, env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  body.in-tour .topbar { display: none; }
+  .topbar-inner {
+    width: 100%;
+    max-width: var(--col);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tb-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: .875rem;
+    padding: .5rem .55rem;
+    border-radius: .6rem;
+    cursor: pointer;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .tb-btn:hover { color: var(--ink); background: color-mix(in srgb, var(--mint) 55%, transparent); }
+  .tb-btn[hidden] { display: none; }
+  .tb-title {
+    font-family: var(--serif);
+    font-size: .95rem;
+    color: var(--ink);
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ============ skærme ============ */
+  .screen { display: none; }
+  .screen.is-active { display: block; }
+  .screen.is-active:not(.tourfeed) { animation: rise .3s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.is-active:not(.tourfeed) { animation: none; }
+    .tourfeed { scroll-behavior: auto !important; }
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--col);
+    margin-inline: auto;
+    padding: 1.25rem max(1rem, env(safe-area-inset-left)) 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* ============ typografi ============ */
+  .eyebrow {
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin: 0;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+  h2.sub {
+    font-family: var(--sans);
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.35;
+    letter-spacing: -.005em;
+    margin: .35rem 0 -.35rem;
+  }
+  /* mellemoverskrift, der samler flere afsnit under sig */
+  h2.afsnit {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    margin: .35rem 0 -.2rem;
+  }
+  p { margin: 0; }
+  .lede { font-size: 1.0625rem; }
+  .muted { color: var(--ink-soft); font-size: .9375rem; }
+
+  .checker {
+    height: 10px;
+    border-radius: 2px;
+    background-image:
+      linear-gradient(45deg, var(--mint) 25%, transparent 25%, transparent 75%, var(--mint) 75%),
+      linear-gradient(45deg, var(--mint) 25%, transparent 25%, transparent 75%, var(--mint) 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+  }
+
+  /* ============ knapper ============ */
+  .btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 52px;
+    padding: .85rem 1.1rem;
+    border-radius: .8rem;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .12s ease, background-color .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--door); color: var(--door-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--door) 88%, var(--ink)); }
+  .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: color-mix(in srgb, var(--mint) 45%, var(--card)); }
+  :focus-visible { outline: 3px solid var(--door); outline-offset: 2px; border-radius: .5rem; }
+
+  /* ============ forside ============ */
+  .hero-frame {
+    position: relative;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--mint);
+  }
+  .hero-frame img { width: 100%; aspect-ratio: 3 / 3.4; object-fit: cover; object-position: 50% 30%; }
+  .hero-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 4rem 1rem 1.1rem;
+    background: linear-gradient(to top, rgba(10,14,8,.86), rgba(10,14,8,.35) 55%, transparent);
+  }
+  .hero-cap .eyebrow { color: rgba(255,255,255,.85); }
+  .hero-cap h1 { color: #fff; margin-top: .2rem; }
+
+  /* adresse og dørtelefonnummer er det, man står og skal bruge på gaden.
+     Derfor ud af fotoet og ned i et kort, hvor de kan læses. */
+  .adressekort {
+    display: flex;
+    align-items: stretch;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .ad-del {
+    padding: .9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    justify-content: center;
+  }
+  .ad-del:first-child { flex: 1; min-width: 0; }
+  .ad-nr {
+    border-left: 1px solid var(--line);
+    background: color-mix(in srgb, var(--mint) 30%, var(--card));
+    align-items: center;
+    text-align: center;
+    flex: 0 0 auto;
+    min-width: 6.5rem;
+  }
+  .ad-label {
+    font-size: .65rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--oak);
+  }
+  .ad-linje { font-weight: 650; font-size: 1.0625rem; }
+  .ad-sub { color: var(--ink-soft); font-size: .9rem; }
+  .ad-tal {
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    line-height: 1.05;
+    font-weight: 600;
+    color: var(--door);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+  }
+
+  /* ============ turen (reels) ============ */
+  .tourfeed.is-active {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    background: #0B0F08;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reel {
+    position: relative;
+    /* min-height frem for height: på lave skærme (fx mobil i landskab) skal kortet
+       kunne vokse, så teksten ikke bliver klippet af */
+    min-height: 100vh;
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    background: #0B0F08;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  /* baggrunden er en sløret kopi af billedet, så hele fotoet kan ses uskåret */
+  .reel > img.reel-bg {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    filter: blur(26px) brightness(.45) saturate(.8);
+    z-index: 0;
+  }
+  .reel > img:not(.reel-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 6%;
+    z-index: 1;
+  }
+  .reel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8rem;
+    background: linear-gradient(to bottom, rgba(8,11,6,.6), transparent);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .reel-body {
+    position: relative;
+    padding: 7rem 1.15rem calc(1.6rem + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(8,11,6,.94) 30%, rgba(8,11,6,.72) 60%, transparent);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    z-index: 2;
+  }
+  .reel-body .wrapin { width: 100%; max-width: var(--col); margin-inline: auto; display: flex; flex-direction: column; gap: .55rem; }
+  .reel-chip {
+    align-self: flex-start;
+    font-size: .68rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    padding: .25rem .7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .reel h2 { color: #fff; font-size: 1.85rem; }
+  .reel p { color: rgba(255,255,255,.9); font-size: 1rem; }
+  .reel .keys { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.85); }
+  .reel .keys b { color: #fff; }
+  .dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; }
+  .dot.red { background: #E23B2E; }
+  .dot.blue { background: #2C6BD4; }
+
+  .keycap-big {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: #fff;
+    padding: .4rem .8rem .5rem;
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: .7rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .keycap-big svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    flex: 0 0 auto;
+  }
+
+  .reel-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 46px;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+  }
+  .reel-link:hover { background: rgba(255,255,255,.22); }
+  .reel-link svg { width: 1.1rem; height: 1.1rem; stroke: #fff; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  .reel-cta {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    margin-top: .35rem;
+  }
+  .reel-next, .reel-go {
+    appearance: none;
+    border: 0;
+    background: #fff;
+    color: #17120F;
+    font: inherit;
+    font-weight: 650;
+    font-size: .95rem;
+    padding: .7rem 1.15rem;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .reel-next.final, .reel-go.final { background: var(--door); color: #fff; }
+  .reel-cta { flex-wrap: wrap; }
+  .reel-ghost {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.45);
+    color: rgba(255,255,255,.92);
+    font: inherit;
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .65rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .reel-ghost:hover { background: rgba(255,255,255,.14); }
+  .reel-hint {
+    align-self: flex-start;
+    font-size: .8rem;
+    color: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    padding: .35rem .8rem;
+    margin-top: .3rem;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .reel-hint.gone { display: none; }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .reel-hint { animation: none; opacity: .9; } }
+
+  /* usynlige knapper til tastatur og skærmlæser — selve trykket håndteres på hele kortet */
+  .sr-nav {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .sr-nav:focus-visible {
+    position: fixed;
+    top: 4rem;
+    left: 1rem;
+    z-index: 70;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin: 0;
+    padding: .6rem 1rem;
+    background: #fff;
+    color: #17120F;
+    border-radius: .6rem;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .tour-bars {
+    position: fixed;
+    top: max(.55rem, env(safe-area-inset-top));
+    left: max(.75rem, env(safe-area-inset-left));
+    right: max(.75rem, env(safe-area-inset-right));
+    z-index: 60;
+    display: none;
+    gap: 3px;
+  }
+  body.in-tour .tour-bars { display: flex; }
+  .tour-bars i {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.28);
+    transition: background-color .35s ease;
+  }
+  .tour-bars i.done { background: #fff; }
+  /* nyt rum: lidt luft foran, så grupperne kan ses som blokke */
+  .tour-bars i.room-start { margin-left: 9px; }
+  .tour-bars i:first-child { margin-left: 0; }
+  .tour-exit {
+    position: fixed;
+    top: calc(max(.55rem, env(safe-area-inset-top)) + 12px);
+    right: max(.75rem, env(safe-area-inset-right));
+    z-index: 60;
+    display: none;
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(8,11,6,.45);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font: inherit;
+    font-size: .8rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  body.in-tour .tour-exit { display: block; }
+
+  /* ============ collage ============ */
+  .collage {
+    display: grid;
+    /* minmax(0,1fr): uden den presser billedernes egen højde rækkerne
+       ud over beholderen, og crop'ene bliver tilfældige */
+    grid-template-columns: 1.45fr 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    height: 13.5rem;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--mint);
+  }
+  .collage img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+  .collage img:nth-child(1) { grid-row: span 2; object-position: 72% 50%; }
+  .collage img:nth-child(2) { object-position: 45% 40%; }
+  .collage img:nth-child(3) { object-position: 55% 50%; }
+  .collage img:nth-child(4) { grid-column: span 2; object-position: 50% 72%; }
+  @media (min-width: 520px) { .collage { height: 16rem; } }
+
+  /* ============ søgning ============ */
+  .search {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .search input {
+    width: 100%;
+    min-height: 52px;
+    padding: .8rem 1rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+  }
+  .search input::placeholder { color: var(--ink-soft); }
+  .search input:focus { outline: 3px solid var(--door); outline-offset: 1px; }
+  .results { display: none; flex-direction: column; gap: .4rem; }
+  .results.show { display: flex; }
+  .res-empty { color: var(--ink-soft); font-size: .9375rem; padding: .3rem .2rem; }
+
+  /* ============ lister ============ */
+  .menu-list { display: flex; flex-direction: column; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    padding: .8rem 1rem;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    min-height: 58px;
+  }
+  .menu-item:hover { background: color-mix(in srgb, var(--mint) 45%, var(--card)); }
+
+  /* den ene, man ikke må overse */
+  .menu-item.is-cta {
+    background: var(--door);
+    border-color: var(--door);
+    color: var(--door-ink);
+    box-shadow: var(--shadow);
+  }
+  .menu-item.is-cta:hover { background: color-mix(in srgb, var(--door) 87%, var(--ink)); }
+  .menu-item.is-cta .ico { color: var(--door-ink); }
+  .menu-item.is-cta .mi-txt b { font-weight: 650; }
+  .menu-item.is-cta .mi-txt span { color: color-mix(in srgb, var(--door-ink) 75%, transparent); }
+
+  .btn .ico { width: 1.35rem; height: 1.35rem; color: currentColor; }
+
+  /* sprogskifter */
+  .sprogrk { display: flex; justify-content: flex-end; margin-bottom: -.35rem; }
+  .sprog {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .5rem .95rem;
+    min-height: 40px;
+  }
+  .sprog:hover { color: var(--ink); background: color-mix(in srgb, var(--mint) 45%, var(--card)); }
+  .sprog svg { width: 1.05rem; height: 1.05rem; stroke: currentColor; stroke-width: 1.7; fill: none; }
+
+  /* vejen tilbage til forsiden: stille, men til at få øje på */
+  .tilbage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .tilbage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    appearance: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .7rem 1.3rem;
+    min-height: 48px;
+    font: inherit;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .tilbage-btn:hover { background: color-mix(in srgb, var(--mint) 45%, var(--card)); }
+  .tilbage-btn .ico { width: 1.15rem; height: 1.15rem; color: var(--door); }
+  .tilbage .sign { font-size: .95rem; text-align: center; }
+
+  /* svaghedslisten: rækker med ikon, lettere at skimme end en klump af pastiller */
+  .wish { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .wish li {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .85rem .2rem;
+    font-size: 1.0625rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .wish li:first-child { border-top: 1px solid var(--line); }
+  .wish .ico { width: 26px; height: 26px; color: var(--door); }
+  .mi-num { font-family: var(--serif); color: var(--oak); font-size: .95rem; min-width: 1.3rem; font-variant-numeric: tabular-nums; }
+
+  /* ---- ikoner: streger, der tegner sig selv, så man kan skimme siden ---- */
+  .ico {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    color: var(--oak);
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    overflow: visible;
+  }
+  .ico.big { width: 42px; height: 42px; color: var(--door); stroke-width: 1.5; }
+  .ico path, .ico circle, .ico rect, .ico line, .ico polyline {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: draw .9s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  .ico path:nth-child(2), .ico circle:nth-child(2), .ico rect:nth-child(2), .ico line:nth-child(2) { animation-delay: .12s; }
+  .ico path:nth-child(3), .ico circle:nth-child(3), .ico rect:nth-child(3), .ico line:nth-child(3) { animation-delay: .22s; }
+  .ico path:nth-child(4), .ico circle:nth-child(4), .ico line:nth-child(4) { animation-delay: .3s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ico path, .ico circle, .ico rect, .ico line, .ico polyline {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+  .doc-head { display: flex; align-items: center; gap: .75rem; }
+  .doc-head h1 { flex: 1; min-width: 0; }
+  .mi-txt { display: flex; flex-direction: column; gap: .05rem; min-width: 0; }
+  .mi-txt b { font-weight: 600; }
+  .mi-txt span { font-size: .8125rem; color: var(--ink-soft); }
+  .group-title {
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: .6rem 0 -.3rem;
+  }
+
+  /* ============ doc-indhold ============ */
+  .stack { display: flex; flex-direction: column; gap: 1rem; }
+  .rule { height: 1px; background: var(--line); border: 0; margin: .2rem 0; }
+  .shot { border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow); background: var(--mint); }
+  .shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; max-height: 56vh; }
+  .shot.wide img { aspect-ratio: 4 / 3; }
+
+  .note {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    padding: .9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .note .label { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--oak); }
+
+  .todo {
+    border: 1px dashed var(--oak);
+    border-radius: .9rem;
+    padding: .85rem 1rem;
+    background: color-mix(in srgb, var(--oak) 8%, var(--card));
+    font-size: .9375rem;
+    color: var(--ink-soft);
+  }
+  .todo b { color: var(--oak); }
+
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    padding: .8rem .9rem;
+    cursor: pointer;
+    min-height: 52px;
+  }
+  .check input {
+    appearance: none;
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: .1rem 0 0;
+    border: 2px solid var(--line);
+    border-radius: .45rem;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  .check input:checked { background: var(--door); border-color: var(--door); }
+  .check input:checked::after {
+    content: "";
+    position: absolute;
+    left: .38rem;
+    top: .1rem;
+    width: .3rem;
+    height: .62rem;
+    border: solid var(--door-ink);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(42deg);
+  }
+  .check:has(input:checked) .ct { text-decoration: line-through; color: var(--ink-soft); }
+  .check .ct { font-size: .95rem; }
+  /* inline-block, så overstregningen fra .ct ikke løber ned over underteksten */
+  .check .cs { display: inline-block; width: 100%; font-size: .8125rem; color: var(--ink-soft); text-decoration: none; }
+
+  .bribe-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .bribe-list li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .35rem .8rem;
+    font-size: .875rem;
+    background: color-mix(in srgb, var(--mint) 40%, var(--card));
+  }
+  .sign { font-family: var(--serif); font-size: 1.1rem; color: var(--ink-soft); font-style: italic; }
+
+  /* lave skærme: mobil i landskab, små browservinduer */
+  @media (max-height: 640px) {
+    .reel-body { padding-top: 2rem; gap: .4rem; }
+    .reel h2 { font-size: 1.4rem; }
+    .reel p { font-size: .9rem; }
+    .keycap-big { font-size: 1.8rem; }
+    .reel-hint { display: none; }
+  }
+
+  @media (min-width: 700px) {
+    h1 { font-size: 2.3rem; }
+    .reel h2 { font-size: 2.1rem; }
+    .reel > img:not(.reel-bg) { object-position: 50% 8%; }
+  }
+
+  /* på store skærme: hold turen i en telefonbred søjle i midten */
+  @media (min-width: 900px) {
+    .reel > img:not(.reel-bg) {
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 30rem);
+    }
+  }
+</style>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="tb-btn" id="btn-back" hidden>&#8249;&nbsp;Back</button>
+    <span class="tb-title" id="tb-title">Room 123</span>
+    <button class="tb-btn" id="btn-menu">Overview</button>
+  </div>
+</header>
+
+<div class="tour-bars" id="tour-bars" aria-hidden="true"></div>
+<button class="tour-exit" id="tour-exit">Skip</button>
+<button class="sr-nav" id="sr-prev">Previous step</button>
+<button class="sr-nav" id="sr-next">Next step</button>
+
+<main id="app">
+
+  <!-- ===================== FORSIDE ===================== -->
+  <section class="screen" id="start" data-title="Room 123">
+    <div class="wrap">
+      <div class="sprogrk"><a class="sprog" href="../" hreflang="da"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>Dansk</a></div>
+      <div class="hero-frame">
+        <img src="../img/p1.jpg" alt="Sigurd standing in front of the main entrance, pointing at the door">
+        <div class="hero-cap">
+          <h1>Welcome to our<br>room at Egmont!</h1>
+        </div>
+      </div>
+
+      <p class="lede">We hope you&rsquo;ll enjoy staying at our place, even though we sadly couldn&rsquo;t be home to keep you company.</p>
+
+      <div class="adressekort">
+        <div class="ad-del">
+          <span class="ad-label">Address</span>
+          <p class="ad-linje">Nørre Allé 75</p>
+          <p class="ad-sub">2100 København Ø</p>
+        </div>
+        <div class="ad-del ad-nr">
+          <span class="ad-label">Ring</span>
+          <p class="ad-tal">123</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start-tour">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v17"/><path d="M3.5 21h17"/><circle cx="15" cy="12.5" r=".9"/></svg>
+        From the front door to our room
+      </button>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=N%C3%B8rre%20All%C3%A9%2075%2C%202100%20K%C3%B8benhavn%20%C3%98" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-11.2A7 7 0 0 0 5 9.8C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg>
+        Show me the way there
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== TUREN ===================== -->
+  <section class="screen tourfeed" id="tour" data-title="Getting in">
+
+    <article class="reel">
+      <img src="../img/p1.jpg" alt="The main entrance seen from outside">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">1 of 9 &middot; Getting there</span>
+        <h2>Nørre Allé 75</h2>
+        <p>The big red building facing Fælledparken. You want the main entrance in the middle, the one with the low wooden roof.</p>
+        <a class="reel-link" href="https://www.google.com/maps/dir/?api=1&destination=Egmont%20H.%20Petersens%20Kollegium%2C%20N%C3%B8rre%20All%C3%A9%2075%2C%202100%20K%C3%B8benhavn%20%C3%98" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-11.2A7 7 0 0 0 5 9.8C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg>
+          Open in Google Maps
+        </a>
+        <p class="muted" style="color:rgba(255,255,255,.72)">Metro M3 to Vibenshus Runddel, a four-minute walk.</p>
+        <p class="reel-hint" id="tap-hint">Tap the right side to continue</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p2.jpg" alt="The stainless steel door phone panel with speaker, display and keypad">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">2 of 9 &middot; Ring the bell</span>
+        <h2>Call us on the door phone</h2>
+        <span class="keycap-big">123
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+        </span>
+        <p>The door phone is right by the entrance. Type the number and press the bell. It rings our mobile, so we can let you in from anywhere in the world.</p>
+        <p style="color:rgba(255,255,255,.78);font-size:.9rem">If we don&rsquo;t answer, just wait a moment. Someone comes along fairly quickly. Say you&rsquo;re visiting us in 123, or simply walk in with them. People here are kind.</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p3.jpg" alt="The entrance hall with wood panelling and a chequered floor, a red arrow pointing up a metal ramp">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">3 of 9 &middot; Inside</span>
+        <h2>Turn left</h2>
+        <p>Once inside the entrance hall, turn left and go up — either the ramp or the steps beside it.</p>
+        <p class="keys"><span><span class="dot red"></span><b>Red arrow</b> = go this way</span></p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p4.jpg" alt="A corridor with a chequered floor and a round pillar, a red arrow pointing ahead towards a door">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">4 of 9 &middot; The corridor</span>
+        <h2>Past the pillar</h2>
+        <p>Straight down the chequered corridor, past the round pillar. At the far end on the right there&rsquo;s a door by the glass wall. That&rsquo;s the one you go through.</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p5.jpg" alt="A stairwell with pale green walls, a red arrow pointing at a door covered in newspaper cuttings">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">5 of 9 &middot; The stairs</span>
+        <h2>The door covered in newspaper cuttings</h2>
+        <p>You come out by a staircase. We live on the ground floor, so take the door next to it — the one covered in newspaper cuttings. They&rsquo;re clippings we&rsquo;ve collected that remind us of our kitchen.</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p7.jpg" alt="A wall of white numbered cupboard doors, a red arrow pointing at one of them">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">6 of 9 &middot; The cupboards</span>
+        <h2>Find the key in our cupboard</h2>
+        <p>You&rsquo;re on our corridor now. A row of white cupboards hangs here, each with a number, and 123 is ours. That&rsquo;s where the arrow points.</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p8.jpg" alt="An open cupboard with food, a red circle marking a small blue tub with a lid">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">7 of 9 &middot; The key</span>
+        <h2>Inside the little blue tub</h2>
+        <p>Open cupboard 123. Tucked inside is a small blue tub with the key in it. It goes back in the same place when you leave.</p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p6.jpg" alt="The corridor with room doors, a red arrow straight ahead and a blue arrow into the door on the right">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">8 of 9 &middot; Our corridor</span>
+        <h2>The shared kitchen and our room</h2>
+        <p>Our room is the last one on the right at the end of the corridor. The blue arrow points into the shared kitchen, which you&rsquo;re welcome to cook in.</p>
+        <p class="keys">
+          <span><span class="dot blue"></span><b>Blue</b> = the shared kitchen</span>
+          <span><span class="dot red"></span><b>Red</b> = our door</span>
+        </p>
+      </div></div>
+    </article>
+
+    <article class="reel">
+      <img loading="lazy" decoding="async" src="../img/p9.jpg" alt="Sigurd pointing at the number plate 123 on the door frame">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">9 of 9 &middot; Arrived</span>
+        <h2>Door 123</h2>
+        <p>We&rsquo;re in the last room on the right. The doors all look alike, so look for the number on the frame: 123. Unlock it and drop your bag. Welcome!</p>
+        <div class="reel-cta">
+          <button class="reel-go final" data-go="tour2">Tour of the flat &#8594;</button>
+          <button class="reel-ghost" data-go="home">See the overview</button>
+        </div>
+      </div></div>
+    </article>
+
+  </section>
+
+  <!-- ===================== RUNDT I LEJLIGHEDEN ===================== -->
+  <section class="screen tourfeed" id="tour2" data-title="Around the flat">
+
+    <article class="reel" data-room="gang">
+      <img src="../img/p25.jpg" alt="The hallway with coat hooks, shoes on a rack and a view into the living room">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">1 of 9 &middot; The hallway</span>
+        <h2>Come on in</h2>
+        <p>You&rsquo;re in the little hallway. Shoes and coats can live here.</p>
+        <p class="reel-hint" id="tap-hint2">Tap the right side to continue</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="gang">
+      <img loading="lazy" decoding="async" src="../img/p14.jpg" alt="Two white cupboards in the hallway. The left arrow points at cleaning products and cloths, the right at folded towels and bed linen">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">2 of 9 &middot; The cupboards</span>
+        <h2>The hallway cupboards</h2>
+        <p>The first cupboard on the left holds food. Just take whatever you need.</p>
+        <p>At the bottom you&rsquo;ll find cleaning products, cloths, shopping nets and bags. On the right there&rsquo;s clean bed linen and towels.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="bad">
+      <img loading="lazy" decoding="async" src="../img/p26.jpg" alt="The bathroom with a shower behind a curtain, a basin with a mirror and a toilet">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">3 of 9 &middot; The bathroom</span>
+        <h2>Bathroom and toilet</h2>
+        <p>It belongs to the flat, so you don&rsquo;t share it with anyone.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="bad">
+      <img loading="lazy" decoding="async" src="../img/p11.jpg" alt="The bathroom. An arrow points at a cloth and a tea towel hanging over the edge by the shower">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">4 of 9 &middot; The bathroom</span>
+        <h2>Cloth and tea towel</h2>
+        <p>They hang over the edge by the shower, where the arrow points. Do use them while you&rsquo;re here.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="stue">
+      <img loading="lazy" decoding="async" src="../img/p27.jpg" alt="The living room with a sofa, a dining table by the window, a shelf and a sideboard">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">5 of 9 &middot; The living room</span>
+        <h2>Somewhere to sit</h2>
+        <p>A sofa, a dining table by the window and a shelf of books. Sit wherever you like.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="stue">
+      <img loading="lazy" decoding="async" src="../img/p28.jpg" alt="An open drawer in the sideboard with chargers and a power strip">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">6 of 9 &middot; The living room</span>
+        <h2>The charger drawer</h2>
+        <p>Top drawer of the sideboard. There&rsquo;s a charger plugged in that you&rsquo;re welcome to use. If you&rsquo;d rather charge somewhere else, move it freely — just put it back before you leave.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="stue">
+      <img loading="lazy" decoding="async" src="../img/p12.jpg" alt="A small lidded bin and a wastepaper basket beside the sofa">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">7 of 9 &middot; The living room</span>
+        <h2>Rubbish</h2>
+        <p>The wastepaper basket is for paper and cardboard. The closed bin is for mixed waste to be sorted. Anything else, and food waste especially, is very welcome to go down to the kitchen.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="soveri">
+      <img loading="lazy" decoding="async" src="../img/p30.jpg" alt="The bedroom with a made-up bed, a world map on the wall and a large paper lantern">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">8 of 9 &middot; The bedroom</span>
+        <h2>And here&rsquo;s where you sleep</h2>
+        <p>We&rsquo;ve put out bed linen for you. If there isn&rsquo;t any, you&rsquo;ll find it in the hallway cupboard with the clean towels.</p>
+      </div></div>
+    </article>
+
+    <article class="reel" data-room="sidst">
+      <img loading="lazy" decoding="async" src="../img/p29.jpg" alt="A blue guest book with a handwritten title: Gæstebog for Inga og Sigurd">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">9 of 9 &middot; Last of all</span>
+        <h2>Write us a note</h2>
+        <p>The guest book is out in the living room. We&rsquo;d love to come home to a few words from you — long or short.</p>
+        <div class="reel-cta"><button class="reel-next final">Make yourself at home &#8594;</button></div>
+      </div></div>
+    </article>
+
+  </section>
+
+  <!-- ===================== HJEMME / OVERSIGT ===================== -->
+  <section class="screen" id="home" data-title="Overview">
+    <div class="wrap">
+      <div class="collage" id="collage" aria-hidden="true"></div>
+      <p class="eyebrow">Welcome in</p>
+      <h1>Welcome to our home</h1>
+      <p class="lede">The flat is yours while you&rsquo;re here: living room, bedroom and your own bathroom. Make yourself at home!</p>
+
+      <div class="search">
+        <label class="eyebrow" for="q">Search for a thing</label>
+        <input id="q" type="search" placeholder="e.g. vacuum, key, rubbish, cloths" autocomplete="off">
+        <div class="results" id="results"></div>
+      </div>
+
+      <div class="checker" aria-hidden="true"></div>
+
+      <p class="group-title">While you&rsquo;re here</p>
+      <ul class="menu-list" id="home-list"></ul>
+
+      <p class="group-title">Finding your way</p>
+      <ul class="menu-list" id="home-tour"></ul>
+
+      <div class="tilbage">
+        <p class="sign">Lovely to have you staying</p>
+        <button class="tilbage-btn" data-go="start">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.5h4V20"/></svg>
+          Back to the start
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== DOKUMENTER ===================== -->
+
+  <section class="screen" id="d-koekken" data-title="The kitchen">
+    <div class="wrap stack">
+      <p class="eyebrow">While you&rsquo;re here</p>
+      <h1>The shared kitchen</h1>
+      <p class="lede">The kitchen is off the corridor and shared by all of us. It&rsquo;s a genuinely nice place to be, so cook, sit down, stay a while.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p15.jpg" alt="The shared kitchen with large windows onto the courtyard, a dining table, a sofa and cupboard doors covered in newspaper cuttings">
+      </div>
+      <h2 class="sub">Our two drawers</h2>
+      <p>The two drawers the blue arrows point to are ours. Just take whatever you might need.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p16.jpg" alt="A row of dark kitchen drawers covered in newspaper cuttings. Two blue arrows point at two of them">
+      </div>
+      <h2 class="sub">Top shelf of fridge 3</h2>
+      <p>The fridges stand in a row with numbers on them. Ours is number 3, and we have the top shelf. Help yourself from it — it&rsquo;s yours too while you&rsquo;re here.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p17.jpg" alt="A row of white fridges with numbers. A blue arrow points up at the top shelf of fridge 3">
+      </div>
+      <h2 class="sub">Dry goods are in cupboard 123</h2>
+      <p>The same cupboard in the corridor where the key was. Oats, pasta and the like — help yourself.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p7.jpg" alt="A wall of white numbered cupboards in the corridor. A red arrow points at cupboard 123">
+      </div>
+      <h2 class="sub">Wash up straight away</h2>
+      <p>It&rsquo;s the one real rule in a shared kitchen. Use what you need, and put it back clean.</p>
+      <hr class="rule">
+      <div class="note">
+        <span class="label">If you meet someone</span>
+        <p>Do say hello. Tell them you&rsquo;re a friend of ours from 123 and staying for a couple of days — people here are kind. This isn&rsquo;t a place where anyone creeps about.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="d-cykel" data-title="The bike">
+    <div class="wrap stack">
+      <p class="eyebrow">While you&rsquo;re here</p>
+      <h1>Borrow the bike</h1>
+      <p class="lede">Borrow it as much as you like. From here you&rsquo;re in the city centre in a quarter of an hour.</p>
+
+      <h2 class="sub">Finding the bike shed</h2>
+      <p>Head out of the main entrance and across the cobbled yard. The bike shed is the low wooden one at the far end, to the left of where the cars park.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p18.jpg" alt="The yard in front of the building with parked cars. A yellow arrow points at a low wooden shed on the left">
+      </div>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p19.jpg" alt="The grey wooden gate into the bike shed. A yellow arrow points down at the handle">
+      </div>
+      <p class="muted">The gate opens where the arrow points.</p>
+
+      <h2 class="sub">The bike with the green crate</h2>
+      <p>The red bike with a green milk crate strapped to the back. Hard to mistake for another.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p20.jpg" alt="A red bike with a green plastic crate strapped to the rack, parked in the bike shed">
+      </div>
+
+      <div class="note">
+        <span class="label">Lock code</span>
+        <p style="font-family:var(--serif);font-size:2rem;line-height:1;color:var(--door);font-variant-numeric:tabular-nums">1205</p>
+        <p class="muted">Inga&rsquo;s birthday. Easy to remember.</p>
+      </div>
+
+      <div class="note">
+        <span class="label">One thing</span>
+        <p>The gears don&rsquo;t work. Nothing to be done about it, and you ride at your own risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="d-kaelder" data-title="The basement">
+    <div class="wrap stack">
+      <p class="eyebrow">While you&rsquo;re here</p>
+      <h1>The basement</h1>
+      <p class="lede">Laundry room, drying room, somewhere for the rubbish that won&rsquo;t fit in the kitchen, and a pile of clothes you&rsquo;re free to take from. The purple arrows show the way down.</p>
+
+      <h2 class="sub">Start at the lift</h2>
+      <p>Just before you turn into our corridor you&rsquo;ll pass the lift. Keep left.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p21.jpg" alt="The area by the lift with a purple arrow pointing left">
+      </div>
+
+      <h2 class="sub">Through the grey door</h2>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p22.jpg" alt="A grey metal door in a stairwell with a purple arrow pointing at it">
+      </div>
+
+      <h2 class="sub">Down the stairs</h2>
+      <p>The big bins are at the bottom. If you have more rubbish than the kitchen bins can take, this is where it goes.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p23.jpg" alt="Stairs down to the basement. Blue bins marked PAPIR at the bottom">
+      </div>
+
+      <h2 class="sub">Follow the signs</h2>
+      <p>Signs in the basement corridor point to the laundry room and the drying room. <b>You need the key fob to get in.</b></p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p24.jpg" alt="A long basement corridor with pipes on the ceiling. Purple arrows point in several directions">
+      </div>
+
+      <div class="note">
+        <span class="label">Free clothes</span>
+        <p>Next to the laundry room there&rsquo;s a big pile of clothes people have left behind. It&rsquo;s free for anyone. Take whatever you can use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="d-afrejse" data-title="Before you leave">
+    <div class="wrap stack">
+      <p class="eyebrow">Last of all</p>
+      <h1>Before you leave</h1>
+      <p class="lede">We hope you&rsquo;ll do what you can to leave our room the way you&rsquo;d like to find it yourself.</p>
+      <div class="checker" aria-hidden="true"></div>
+
+      <div class="stack" id="checklist">
+        <label class="check"><input type="checkbox" data-k="seng"><span class="ct">Strip the bed<span class="cs">And put the linen in the grey basket by the window</span></span></label>
+        <label class="check"><input type="checkbox" data-k="vindue"><span class="ct">Close the windows and turn off the lights</span></label>
+        <label class="check"><input type="checkbox" data-k="bog"><span class="ct">Write us a note in the guest book<span class="cs">We&rsquo;ll look forward to reading it — long or short</span></span></label>
+        <label class="check"><input type="checkbox" data-k="noegle"><span class="ct">Put the key back in the blue tub<span class="cs">In cupboard 123 — exactly where you found it</span></span></label>
+      </div>
+
+      <button class="btn btn-ghost" id="btn-reset">Clear the list</button>
+
+      <hr class="rule">
+      <h2 class="sub">Where does the bed linen go?</h2>
+      <p>The grey pouffe by the window is the laundry basket. Drop the linen in it and we&rsquo;ll take care of the rest.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p10.jpg" alt="The bedroom with a grey laundry basket by the window, marked with an arrow">
+      </div>
+
+      <h2 class="sub">Where&rsquo;s the cloth?</h2>
+      <p>A cloth and a tea towel hang over the edge by the shower in the bathroom. If something needs wiping down, those are the ones.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p11.jpg" alt="The bathroom with a cloth and a tea towel hanging up, marked with an arrow">
+      </div>
+
+      <hr class="rule">
+      <h2 class="afsnit">Need anything else?</h2>
+
+      <h2 class="sub">More cloths and cleaning products</h2>
+      <p>At the bottom of the hallway cupboard. Cleaning products on the left, cloths and linen on the right. Help yourself.</p>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p14.jpg" alt="The hallway cupboards. The left arrow points at cleaning products, the right at cloths and linen">
+      </div>
+
+      <h2 class="sub">Vacuum cleaner</h2>
+      <p>If you think the floor needs it, the vacuum cleaner is in the utility room — the door on the other side of the corridor. There&rsquo;s an iron and ironing board in there too, and spare toilet paper.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p13.jpg" alt="The corridor with the door to the utility room, marked with an arrow">
+      </div>
+
+      <p class="sign">Thank you for coming. Come again soon.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="d-faq" data-title="Odds and ends">
+    <div class="wrap stack">
+      <p class="eyebrow">Odds and ends</p>
+      <h1>What people usually ask</h1>
+
+      <h2 class="sub">Where can I find a pen?</h2>
+      <p>In the top drawer of the dining table.</p>
+      <hr class="rule">
+      <h2 class="sub">How do I get into town?</h2>
+      <p>Metro M3 from Vibenshus Runddel, a four-minute walk from here. Buses 150S, 18, 184, 14, 12 and 185 stop round the corner. Or take the bike: the city centre is a quarter of an hour away.</p>
+      <hr class="rule">
+      <h2 class="sub">Can I cook?</h2>
+      <p>Yes, please do. That&rsquo;s what the shared kitchen is for, and you&rsquo;re welcome to our things and our shelf. Just wash up straight away.</p>
+      <hr class="rule">
+      <h2 class="sub">What&rsquo;s nearby?</h2>
+      <p>Fælledparken starts on the other side of the road. Otherwise you have Nørrebro on one side and Østerbro on the other, and neither is far.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="d-bestik" data-title="Weak spots">
+    <div class="wrap stack">
+      <h1>What Inga and I can&rsquo;t say no to</h1>
+      <p class="lede">We love being able to give our friends a place to stay in Copenhagen. You&rsquo;re always welcome.</p>
+      <p>We do also hope we&rsquo;ll get to welcome you here when we&rsquo;re actually home. And when that happens, we&rsquo;d like to have something nice to offer you. So if you really want to bring a little something, it could be one of these — and we&rsquo;ll share it with you next time you visit:</p>
+      <ul class="wish" id="wish-list"></ul>
+      <p>The best gift of all, though, is a few words in the guest book in the living room.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+
+  var ICONS = {
+    seng:   '<path d="M3 19V7"/><path d="M21 19v-6a2 2 0 0 0-2-2H3"/><path d="M3 15h18"/><path d="M7 11V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/>',
+    gryde:  '<path d="M4 10h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M10 7c0-1.2 1-1.2 1-2.4"/>',
+    bruser: '<path d="M12 3v4"/><path d="M6 11h12a6 6 0 0 0-12 0z"/><path d="M9 15v2"/><path d="M15 15v2"/>',
+    spray:  '<path d="M9 9h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M10 9V5h4v4"/><path d="M9 5H6"/><path d="M6 3v4"/>',
+    stryg:  '<path d="M3 18h18"/><path d="M4 15a8 8 0 0 1 8-8h3l4 8z"/><path d="M9 11h5"/>',
+    cykel:  '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-8h5l4 8"/><path d="M9 8.5h6"/>',
+    vask:   '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M7 7h2"/><path d="M16 7h1"/>',
+    spoerg: '<path d="M20.5 12a8.5 8.5 0 1 1-3.4-6.8"/><path d="M4.5 20l1.4-3.7"/><path d="M10 10a2 2 0 1 1 2.6 1.9c-.6.2-.6.8-.6 1.5"/><path d="M12 16.6v.4"/>',
+    kuffert:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M8 11v5"/><path d="M16 11v5"/>',
+    glas:   '<path d="M7 3h10l-1 6a4 4 0 0 1-8 0z"/><path d="M12 15v5"/><path d="M9 20h6"/>',
+    rute:   '<path d="M12 21s7-6.6 7-11.2A7 7 0 0 0 5 9.8C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>',
+    hjem:   '<path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.5h4V20"/>',
+    doer:   '<path d="M5.5 21V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v17"/><path d="M3.5 21h17"/><circle cx="15" cy="12.5" r=".9"/>',
+    bog:    '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 18a2 2 0 0 1 2-2h13"/><path d="M8 7.5h6"/>',
+    chok:   '<path d="M4 7.5a2 2 0 0 1 2-2h9.5l4 4V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15.5 5.5v4h4"/><path d="M9 5.5v14.5"/><path d="M4 12.8h15.5"/>',
+    snack:  '<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><circle cx="8.5" cy="7.8" r="1.7"/><circle cx="14" cy="6.6" r="1.4"/><circle cx="12.3" cy="9.6" r="1.1"/>',
+    gin:    '<path d="M7.5 5.5h9l-1 15h-7z"/><path d="M8 10.5h8"/><circle cx="14.2" cy="8" r=".7"/>'
+  };
+
+  function svgIcon(name, big) {
+    if (!ICONS[name]) return "";
+    return '<svg class="ico' + (big ? " big" : "") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+           ICONS[name] + '</svg>';
+  }
+
+  var DOCS = [
+    { id: "d-koekken",    ic: "gryde",   title: "The kitchen",     sub: "Our drawers, our shelf, washing up" },
+    { id: "d-cykel",      ic: "cykel",   title: "The bike",        sub: "Code 1205 — borrow it freely" },
+    { id: "d-kaelder",    ic: "vask",    title: "The basement",    sub: "Laundry, drying room, rubbish, free clothes" },
+    { id: "d-faq",        ic: "spoerg",  title: "Odds and ends",   sub: "What people usually ask" },
+    { id: "d-bestik",     ic: "glas",    title: "What we can't say no to", sub: "If you want to bring something" },
+    { id: "d-afrejse",    ic: "kuffert", title: "Before you leave", sub: "Read this before you pack", cta: true }
+  ];
+
+  var EKSTRA = [];
+
+  var INDEX = [
+    { t: "The key",              s: "The blue tub in cupboard 123",              go: "tour", card: 6, k: "key nogle noegle blue tub cupboard 123 lock unlock get in" },
+    { t: "Cupboard 123",            s: "Our cupboard in the corridor",                    go: "tour", card: 5, k: "cupboard 123 cabinet locker key oats storage" },
+    { t: "Dry goods",            s: "In cupboard 123 in the corridor",                    go: "d-koekken",     k: "dry goods oats pasta rice flour food breakfast cupboard 123 pantry" },
+    { t: "Ringing the bell",             s: "Type 123 on the door phone",              go: "tour", card: 1, k: "ring bell door phone doorbell entry code number 123 locked out buzz" },
+    { t: "The address",            s: "Nørre Allé 75, 2100 København Ø",       go: "tour", card: 0, k: "address way route metro bus vibenshus directions map find" },
+    { t: "The way to the room",  s: "Nine pictures from the door in",          go: "tour", card: 2, k: "way route corridor stairs ramp pillar door 123 where ground floor cuttings" },
+    { t: "The laundry basket",     s: "The grey pouffe by the window",               go: "d-afrejse",    k: "laundry basket bed linen sheets duvet pillow pouffe bed dirty washing" },
+    { t: "The bin",      s: "Wastepaper basket and lidded bin",             go: "tour2", card: 6, k: "rubbish bin waste sorting cardboard paper food compost trash" },
+    { t: "Our shelf in the fridge", s: "Top shelf of fridge 3",         go: "d-koekken",    k: "fridge refrigerator food shelf eat breakfast oats cupboard cold" },
+    { t: "Washing up",              s: "Wash up straight away",                 go: "d-koekken",    k: "washing up dishes plates sink kitchen clean" },
+    { t: "The neighbours",            s: "Say hello — people are kind",                go: "d-koekken",    k: "neighbours residents people hello stranger corridor social" },
+    { t: "Bathroom and toilet",       s: "Part of the flat — not shared",    go: "tour2", card: 2, k: "bath bathroom shower toilet wc loo washroom share" },
+    { t: "Cloth and tea towel", s: "Over the edge by the shower",          go: "tour2", card: 3,    k: "cloth tea towel dish towel wipe bathroom dry" },
+    { t: "Cleaning products",    s: "Bottom of the hallway cupboard",             go: "tour2", card: 1, k: "cleaning products soap spray cloths clean cupboard hallway" },
+    { t: "Bed linen and towels", s: "In the hallway cupboard",                  go: "tour2", card: 1, k: "bed linen sheets duvet pillow towel towels clean textiles cupboard make the bed" },
+    { t: "Vacuum cleaner",           s: "In the utility room on our corridor",          go: "d-afrejse",    k: "vacuum cleaner hoover floor clean utility room" },
+    { t: "Iron and ironing board", s: "In the utility room on our corridor",     go: "d-afrejse",    k: "iron ironing board clothes shirt creased utility room" },
+    { t: "Spare toilet paper",  s: "In the utility room on our corridor",          go: "d-afrejse",    k: "toilet paper loo roll run out utility room" },
+    { t: "The bike",              s: "In the bike shed — code 1205",             go: "d-cykel",      k: "bike bicycle cycle transport borrow wheel lock code 1205 shed gears" },
+    { t: "Laundry and drying room", s: "In the basement — needs the key fob",        go: "d-kaelder",    k: "washing machine laundry room tumble dryer drying room wash clothes basement key fob lift" },
+    { t: "Free clothes",          s: "Next to the laundry room in the basement",   go: "d-kaelder",    k: "clothes free take pile basement second hand" },
+    { t: "More rubbish",         s: "The bins are in the basement",           go: "d-kaelder",    k: "rubbish waste bin container paper cardboard basement sorting bottles glass lift stairs" },
+    { t: "Kitchen things",        s: "In our two drawers",              go: "d-koekken",    k: "pot pan plate cutlery glass cup mug knife bowl coffee tea kettle kitchen drawer utensils" },
+    { t: "The guest book",          s: "Out in the living room",                 go: "tour2", card: 8, k: "guest book write note message leave behind" },
+    { t: "Checklist before leaving", s: "How to leave things",             go: "d-afrejse",    k: "leaving checklist depart check out forget tidy key back" },
+    { t: "Odds and ends",        s: "What people usually ask",          go: "d-faq",        k: "questions faq late arrival cook transport metro bus faelledparken park nearby" },
+    { t: "What we can't say no to", s: "Chocolate, red wine, snacks and gin",   go: "d-bestik",     k: "gift present wine red wine chocolate snacks gin thanks host token" },
+    { t: "The charger drawer",      s: "Top drawer of the sideboard",              go: "tour2", card: 5, k: "charger charging power socket plug phone mobile usb drawer" },
+    { t: "Pen and paper",     s: "Top drawer of the dining table",          go: "d-faq",         k: "pen pencil biro write paper marker notepad" },
+    { t: "Food",            s: "First cupboard on the left in the hallway",      go: "tour2", card: 1, k: "food breakfast eat cupboard hallway help yourself" },
+    { t: "Shopping nets and bags", s: "Bottom of the hallway cupboard",            go: "tour2", card: 1, k: "net shopping bag tote carrier hallway" },
+    { t: "The living room",               s: "Sofa, dining table and shelves",               go: "tour2", card: 4, k: "living room sofa table dining shelf sit tv" },
+    { t: "The bed",              s: "Bed linen is out for you",                 go: "tour2", card: 7, k: "bed bedroom sleep linen duvet pillow" },
+    { t: "Wifi",  a: "There&rsquo;s sadly no guest wifi in the building. But from the room you can use eduroam, if you have access to it.", k: "wifi internet network password code eduroam wireless wi fi" }
+  ];
+
+  var app = document.getElementById("app");
+  var screens = {};
+  Array.prototype.forEach.call(app.querySelectorAll(".screen"), function (el) { screens[el.id] = el; });
+
+  var bars = document.getElementById("tour-bars");
+
+  /* begge ture kører på samme maskineri */
+  var TOURS = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".tourfeed"), function (el) {
+    TOURS[el.id] = { el: el, reels: el.querySelectorAll(".reel"), i: 0 };
+  });
+  var activeTour = null;
+
+  /* sløret baggrundskopi af hvert billede — samme kilde, så intet ekstra hentes */
+  Array.prototype.forEach.call(document.querySelectorAll(".reel"), function (r) {
+    var img = r.querySelector("img");
+    if (!img) return;
+    var bg = img.cloneNode(false);
+    bg.className = "reel-bg";
+    bg.alt = "";
+    bg.setAttribute("aria-hidden", "true");
+    r.insertBefore(bg, img);
+  });
+
+  /* ---------- lister ---------- */
+  function makeItem(num, title, sub, target, card) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.className = "menu-item";
+    b.type = "button";
+    b.dataset.go = target;
+    if (card !== undefined) b.dataset.card = card;
+    var lead = ICONS[num] ? svgIcon(num) : (num ? '<span class="mi-num">' + num + '</span>' : '');
+    b.innerHTML = lead + '<span class="mi-txt"><b></b><span></span></span>';
+    b.querySelector("b").textContent = title;
+    b.querySelector(".mi-txt span").textContent = sub;
+    li.appendChild(b);
+    return li;
+  }
+
+  var homeList = document.getElementById("home-list");
+  DOCS.forEach(function (d) {
+    var li = makeItem(d.ic, d.title, d.sub, d.id);
+    if (d.cta) li.querySelector(".menu-item").classList.add("is-cta");
+    homeList.appendChild(li);
+  });
+
+  /* collagen genbruger billeder, der allerede ligger i siden — ingen ekstra vægt */
+  var collage = document.getElementById("collage");
+  /* bygningen, døren, stuen, sengen — indeks følger kortenes plads i turene */
+  [["tour", 0], ["tour", 8], ["tour2", 4], ["tour2", 7]].forEach(function (v) {
+    var T = TOURS[v[0]];
+    if (!T || !T.reels[v[1]]) return;
+    var src = T.reels[v[1]].querySelector("img:not(.reel-bg)");
+    if (!src) return;
+    var c = src.cloneNode(false);
+    c.className = "";
+    c.alt = "";
+    c.setAttribute("aria-hidden", "true");
+    collage.appendChild(c);
+  });
+
+  var tourList = document.getElementById("home-tour");
+  tourList.appendChild(makeItem("rute", "From the front door to the room", "Nine pictures from the street in", "tour"));
+  tourList.appendChild(makeItem("hjem", "Tour of the flat", "Nine pictures from the hallway to the bed", "tour2"));
+
+  var WISH = [
+    { ic: "chok",  t: "Dark chocolate" },
+    { ic: "glas",  t: "Red wine" },
+    { ic: "snack", t: "Snacks" },
+    { ic: "gin",   t: "Gin" }
+  ];
+  var wishList = document.getElementById("wish-list");
+  WISH.forEach(function (w) {
+    var li = document.createElement("li");
+    li.innerHTML = svgIcon(w.ic) + "<span></span>";
+    li.querySelector("span").textContent = w.t;
+    wishList.appendChild(li);
+  });
+
+  /* samme ikon øverst på selve siden, så man genkender den, man klikkede på */
+  DOCS.concat(EKSTRA).forEach(function (d) {
+    var sec = document.getElementById(d.id);
+    if (!sec) return;
+    var h1 = sec.querySelector("h1");
+    if (!h1) return;
+    var head = document.createElement("div");
+    head.className = "doc-head";
+    head.innerHTML = svgIcon(d.ic, true);
+    h1.parentNode.insertBefore(head, h1);
+    head.appendChild(h1);
+  });
+
+  /* ---------- navigation ---------- */
+  var current = null;
+
+  function show(id, push, card) {
+    if (!screens[id]) id = "start";
+    if (current && screens[current]) screens[current].classList.remove("is-active");
+    current = id;
+    var el = screens[id];
+    el.classList.add("is-active");
+
+    activeTour = TOURS[id] || null;
+    document.body.classList.toggle("in-tour", !!activeTour);
+    document.getElementById("tb-title").textContent = el.dataset.title || "Værelse 123";
+    document.getElementById("btn-back").hidden = (id === "start");
+    document.getElementById("btn-menu").hidden = (id === "home");
+
+    if (activeTour) {
+      var i = card || 0;
+      bars.innerHTML = "";
+      var forrigeRum = null;
+      Array.prototype.forEach.call(activeTour.reels, function (r) {
+        var b = document.createElement("i");
+        var rum = r.dataset.room || "";
+        if (rum) {
+          b.dataset.room = rum;
+          if (forrigeRum !== null && rum !== forrigeRum) b.classList.add("room-start");
+          forrigeRum = rum;
+        }
+        bars.appendChild(b);
+      });
+      activeTour.el.style.scrollBehavior = "auto";
+      activeTour.el.scrollTop = activeTour.reels[i] ? activeTour.reels[i].offsetTop : 0;
+      activeTour.el.style.scrollBehavior = "";
+      activeTour.i = i;
+      paintBars(i);
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    if (push !== false) {
+      /* "#/" foran, så browseren ikke selv forsøger at hoppe til et element med samme id */
+      var h = "#/" + id + (activeTour && card ? "-" + card : "");
+      if (location.hash !== h) history.pushState({ id: id, card: card || 0 }, "", h);
+    }
+  }
+
+  function parseHash() {
+    var raw = location.hash.replace(/^#\/?/, "");
+    if (!raw) return { id: "start", card: 0 };
+    var m = raw.match(/^(tour2?)-(\d+)$/);
+    if (m) return { id: m[1], card: parseInt(m[2], 10) };
+    return { id: raw, card: 0 };
+  }
+
+  /* ét rum, én farve — så man kan se, at man er færdig med badet og er nået til stuen */
+  var RUMFARVER = {
+    gang:   "#E3A94C",
+    bad:    "#63BFD8",
+    stue:   "#83C27C",
+    soveri: "#AE92DE",
+    sidst:  "#F080AA"
+  };
+
+  function paintBars(idx) {
+    Array.prototype.forEach.call(bars.children, function (b, i) {
+      var naaet = i <= idx;
+      b.classList.toggle("done", naaet);
+      var farve = RUMFARVER[b.dataset.room];
+      b.style.background = naaet && farve ? farve : "";
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go]");
+    if (!t) return;
+    show(t.dataset.go, true, t.dataset.card ? parseInt(t.dataset.card, 10) : 0);
+  });
+
+  document.getElementById("btn-start-tour").addEventListener("click", function () { show("tour"); });
+  document.getElementById("btn-menu").addEventListener("click", function () { show("home"); });
+  document.getElementById("tour-exit").addEventListener("click", function () { show("home"); });
+  document.getElementById("btn-back").addEventListener("click", function () {
+    if (history.length > 1) history.back(); else show("start");
+  });
+
+  window.addEventListener("popstate", function (e) {
+    var st = e.state && e.state.id ? e.state : parseHash();
+    show(st.id, false, st.card || 0);
+  });
+
+  /* ---------- reels: tryk til højre = frem, tryk til venstre = tilbage ----------
+     Samme opdeling som i stories: venstre tredjedel går tilbage, resten går frem,
+     fordi det at gå frem er langt den hyppigste handling. Selve skiftet er den
+     samme lodrette glidning som når man swiper, så tryk og swipe føles ens. */
+  var TAP_BACK = 0.32;
+
+  function hideHints() {
+    Array.prototype.forEach.call(document.querySelectorAll(".reel-hint"), function (h) {
+      h.classList.add("gone");
+    });
+  }
+
+  function gotoReel(i) {
+    if (!activeTour || i < 0) return;
+    if (i >= activeTour.reels.length) { show("home"); return; }
+    activeTour.i = i;
+    activeTour.reels[i].scrollIntoView({ behavior: "smooth", block: "start" });
+    hideHints();
+  }
+
+  Object.keys(TOURS).forEach(function (id) {
+    var T = TOURS[id];
+
+    Array.prototype.forEach.call(T.reels, function (r, i) {
+      var btn = r.querySelector(".reel-next");
+      if (btn) btn.addEventListener("click", function () { gotoReel(i + 1); });
+    });
+
+    T.el.addEventListener("click", function (e) {
+      /* lad links og knapper passe sig selv */
+      if (e.target.closest("a, button, input, label")) return;
+      var x = e.clientX / window.innerWidth;
+      gotoReel(x < TAP_BACK ? T.i - 1 : T.i + 1);
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting || activeTour !== T) return;
+          T.i = Array.prototype.indexOf.call(T.reels, en.target);
+          paintBars(T.i);
+          if (T.i > 0) hideHints();
+        });
+      }, { root: T.el, threshold: 0.6 });
+      Array.prototype.forEach.call(T.reels, function (r) { io.observe(r); });
+    }
+  });
+
+  document.getElementById("sr-next").addEventListener("click", function () {
+    if (activeTour) gotoReel(activeTour.i + 1);
+  });
+  document.getElementById("sr-prev").addEventListener("click", function () {
+    if (activeTour) gotoReel(activeTour.i - 1);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!activeTour) return;
+    if (e.key === "Escape") { show("home"); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") {
+      e.preventDefault(); gotoReel(activeTour.i + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault(); gotoReel(activeTour.i - 1);
+    }
+  });
+
+  /* ---------- søgning ---------- */
+  var q = document.getElementById("q");
+  var results = document.getElementById("results");
+
+  /* to normaliseringer, så både "håndklæde", "haandklaede" og "handklede" rammer det samme */
+  function fold(s, alt) {
+    var t = s.toLowerCase();
+    t = alt
+      ? t.replace(/æ/g, "e").replace(/ø/g, "o").replace(/å/g, "a")
+      : t.replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa");
+    return t.replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ");
+  }
+
+  q.addEventListener("input", function () {
+    var raw = q.value.trim();
+    if (fold(raw).length < 2) { results.classList.remove("show"); results.innerHTML = ""; return; }
+
+    var words = raw.split(/\s+/);
+    var hits = INDEX.filter(function (it) {
+      var src = it.t + " " + (it.s || "") + " " + it.k;
+      var hay = fold(src) + " " + fold(src, true);
+      return words.every(function (w) {
+        return hay.indexOf(fold(w)) !== -1 || hay.indexOf(fold(w, true)) !== -1;
+      });
+    });
+
+    results.innerHTML = "";
+    if (!hits.length) {
+      var p = document.createElement("p");
+      p.className = "res-empty";
+      p.textContent = "Nothing found for \u201c" + q.value.trim() + "\u201d. Try another word — or just ask us.";
+      results.appendChild(p);
+    } else {
+      var ul = document.createElement("ul");
+      ul.className = "menu-list";
+      hits.slice(0, 8).forEach(function (it) {
+        if (it.a) {
+          /* nogle svar står kun her: de vises, når man søger efter dem */
+          var li = document.createElement("li");
+          var box = document.createElement("div");
+          box.className = "note";
+          var lab = document.createElement("span");
+          lab.className = "label";
+          lab.textContent = it.t;
+          var p = document.createElement("p");
+          p.textContent = it.a;
+          box.appendChild(lab);
+          box.appendChild(p);
+          li.appendChild(box);
+          ul.appendChild(li);
+        } else {
+          ul.appendChild(makeItem("", it.t, it.s, it.go, it.card));
+        }
+      });
+      results.appendChild(ul);
+    }
+    results.classList.add("show");
+  });
+
+  /* ---------- tjekliste ---------- */
+  var KEY = "v123-tjekliste";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (err) { saved = {}; }
+
+  var boxes = document.querySelectorAll("#checklist input[type=checkbox]");
+  Array.prototype.forEach.call(boxes, function (b) {
+    if (saved[b.dataset.k]) b.checked = true;
+    b.addEventListener("change", function () {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+    });
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    Array.prototype.forEach.call(boxes, function (b) { b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (err) {}
+  });
+
+  document.documentElement.lang = "en";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  var first = parseHash();
+  show(first.id, false, first.card);
+
+  requestAnimationFrame(function () {
+    if (!document.body.classList.contains("in-tour")) window.scrollTo(0, 0);
+  });
+})();
+</script>

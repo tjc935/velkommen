@@ -613,6 +613,25 @@
 
   .btn .ico { width: 1.35rem; height: 1.35rem; color: currentColor; }
 
+  /* sprogskifter */
+  .sprogrk { display: flex; justify-content: flex-end; margin-bottom: -.35rem; }
+  .sprog {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .5rem .95rem;
+    min-height: 40px;
+  }
+  .sprog:hover { color: var(--ink); background: color-mix(in srgb, var(--mint) 45%, var(--card)); }
+  .sprog svg { width: 1.05rem; height: 1.05rem; stroke: currentColor; stroke-width: 1.7; fill: none; }
+
   /* vejen tilbage til forsiden: stille, men til at få øje på */
   .tilbage {
     display: flex;
@@ -821,6 +840,7 @@
   <!-- ===================== FORSIDE ===================== -->
   <section class="screen" id="start" data-title="Værelse 123">
     <div class="wrap">
+      <div class="sprogrk"><a class="sprog" href="en/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>English</a></div>
       <div class="hero-frame">
         <img src="img/p1.jpg" alt="Sigurd står foran hovedindgangen til kollegiet og peger på døren">
         <div class="hero-cap">
