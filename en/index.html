@@ -275,7 +275,7 @@
   .ad-sub { color: var(--ink-soft); font-size: .9rem; }
   .ad-tal {
     font-family: var(--serif);
-    font-size: 2.1rem;
+    font-size: 1.6rem;
     line-height: 1.05;
     font-weight: 600;
     color: var(--door);
@@ -372,32 +372,59 @@
   .dot.red { background: #E23B2E; }
   .dot.blue { background: #2C6BD4; }
 
-  .keycap-big {
-    align-self: flex-start;
-    display: inline-flex;
+  /* to numre på dørtelefonen — det er den eneste sammenhæng, hvor det betyder
+     noget, hvem af os man ringer til */
+  .doerkald {
+    align-self: stretch;
+    display: flex;
+    align-items: stretch;
+    gap: .5rem;
+  }
+  .dk-nr {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: .6rem;
+    gap: .1rem;
+    padding: .5rem .4rem .6rem;
+    border: 2px solid rgba(255,255,255,.75);
+    border-radius: .75rem;
+  }
+  .dk-nr b {
     font-family: var(--serif);
-    font-size: 2.4rem;
-    line-height: 1;
+    font-size: 2.1rem;
+    line-height: 1.05;
     font-weight: 600;
-    letter-spacing: .08em;
+    letter-spacing: .06em;
     color: #fff;
-    padding: .4rem .8rem .5rem;
-    border: 2px solid rgba(255,255,255,.8);
-    border-radius: .7rem;
     font-variant-numeric: tabular-nums;
   }
-  .keycap-big svg {
-    width: 1.6rem;
-    height: 1.6rem;
-    stroke: #fff;
+  .dk-nr em {
+    font-style: normal;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.82);
+  }
+  .dk-klokke {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 .1rem;
+  }
+  .dk-klokke svg {
+    width: 1.7rem;
+    height: 1.7rem;
+    stroke: rgba(255,255,255,.7);
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
     fill: none;
-    flex: 0 0 auto;
   }
+
 
   .reel-link {
     align-self: flex-start;
@@ -825,7 +852,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <button class="tb-btn" id="btn-back" hidden>&#8249;&nbsp;Back</button>
-    <span class="tb-title" id="tb-title">Room 123</span>
+    <span class="tb-title" id="tb-title">Room 123/124</span>
     <button class="tb-btn" id="btn-menu">Overview</button>
   </div>
 </header>
@@ -838,7 +865,7 @@
 <main id="app">
 
   <!-- ===================== FORSIDE ===================== -->
-  <section class="screen" id="start" data-title="Room 123">
+  <section class="screen" id="start" data-title="Room 123/124">
     <div class="wrap">
       <div class="sprogrk"><a class="sprog" href="../" hreflang="da"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>Dansk</a></div>
       <div class="hero-frame">
@@ -858,7 +885,7 @@
         </div>
         <div class="ad-del ad-nr">
           <span class="ad-label">Ring</span>
-          <p class="ad-tal">123</p>
+          <p class="ad-tal">123/124</p>
         </div>
       </div>
 
@@ -896,11 +923,15 @@
       <div class="reel-body"><div class="wrapin">
         <span class="reel-chip">2 of 9 &middot; Ring the bell</span>
         <h2>Call us on the door phone</h2>
-        <span class="keycap-big">123
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
-        </span>
-        <p>The door phone is right by the entrance. Type the number and press the bell. It rings our mobile, so we can let you in from anywhere in the world.</p>
-        <p style="color:rgba(255,255,255,.78);font-size:.9rem">If we don&rsquo;t answer, just wait a moment. Someone comes along fairly quickly. Say you&rsquo;re visiting us in 123, or simply walk in with them. People here are kind.</p>
+        <div class="doerkald">
+          <div class="dk-nr"><b>123</b><em>Sigurd</em></div>
+          <div class="dk-nr"><b>124</b><em>Inga</em></div>
+          <div class="dk-klokke">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+          </div>
+        </div>
+        <p>The door phone is right by the entrance. Type either number and press the bell — it makes no difference which, it rings our mobile so we can let you in from anywhere in the world.</p>
+        <p style="color:rgba(255,255,255,.78);font-size:.9rem">If we don&rsquo;t answer, just wait a moment. Someone comes along fairly quickly. Say you&rsquo;re visiting us in 123/124, or simply walk in with them. People here are kind.</p>
       </div></div>
     </article>
 
@@ -967,7 +998,7 @@
       <img loading="lazy" decoding="async" src="../img/p9.jpg" alt="Sigurd pointing at the number plate 123 on the door frame">
       <div class="reel-body"><div class="wrapin">
         <span class="reel-chip">9 of 9 &middot; Arrived</span>
-        <h2>Door 123</h2>
+        <h2>Door 123/124</h2>
         <p>We&rsquo;re in the last room on the right. The doors all look alike, so look for the number on the frame: 123. Unlock it and drop your bag. Welcome!</p>
         <div class="reel-cta">
           <button class="reel-go final" data-go="tour2">Tour of the flat &#8594;</button>
@@ -1329,7 +1360,7 @@
     { t: "The key",              s: "The blue tub in cupboard 123",              go: "tour", card: 6, k: "key nogle noegle blue tub cupboard 123 lock unlock get in" },
     { t: "Cupboard 123",            s: "Our cupboard in the corridor",                    go: "tour", card: 5, k: "cupboard 123 cabinet locker key oats storage" },
     { t: "Dry goods",            s: "In cupboard 123 in the corridor",                    go: "d-koekken",     k: "dry goods oats pasta rice flour food breakfast cupboard 123 pantry" },
-    { t: "Ringing the bell",             s: "Type 123 on the door phone",              go: "tour", card: 1, k: "ring bell door phone doorbell entry code number 123 locked out buzz" },
+    { t: "Ringing the bell",             s: "Type 123 on the door phone",              go: "tour", card: 1, k: "ring bell door phone doorbell entry code number 123 124 sigurd inga locked out buzz" },
     { t: "The address",            s: "Nørre Allé 75, 2100 København Ø",       go: "tour", card: 0, k: "address way route metro bus vibenshus directions map find" },
     { t: "The way to the room",  s: "Nine pictures from the door in",          go: "tour", card: 2, k: "way route corridor stairs ramp pillar door 123 where ground floor cuttings" },
     { t: "The laundry basket",     s: "The grey pouffe by the window",               go: "d-afrejse",    k: "laundry basket bed linen sheets duvet pillow pouffe bed dirty washing" },
@@ -1359,7 +1390,7 @@
     { t: "Shopping nets and bags", s: "Bottom of the hallway cupboard",            go: "tour2", card: 1, k: "net shopping bag tote carrier hallway" },
     { t: "The living room",               s: "Sofa, dining table and shelves",               go: "tour2", card: 4, k: "living room sofa table dining shelf sit tv" },
     { t: "The bed",              s: "Bed linen is out for you",                 go: "tour2", card: 7, k: "bed bedroom sleep linen duvet pillow" },
-    { t: "Wifi",  a: "There&rsquo;s sadly no guest wifi in the building. But from the room you can use eduroam, if you have access to it.", k: "wifi internet network password code eduroam wireless wi fi" }
+    { t: "Wifi",  a: "There is sadly no guest wifi in the building. But from the room you can use eduroam, if you have access to it.", k: "wifi internet network password code eduroam wireless wi fi" }
   ];
 
   var app = document.getElementById("app");
