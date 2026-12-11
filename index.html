@@ -93,7 +93,8 @@
     width: 100%;
     max-width: var(--col);
     margin-inline: auto;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: .5rem;
   }
@@ -641,7 +642,8 @@
   .btn .ico { width: 1.35rem; height: 1.35rem; color: currentColor; }
 
   /* sprogskifter */
-  .sprogrk { display: flex; justify-content: flex-end; margin-bottom: -.35rem; }
+  .tb-left { display: flex; align-items: center; gap: .15rem; }
+  .sprog[hidden] { display: none; }
   .sprog {
     display: inline-flex;
     align-items: center;
@@ -851,9 +853,13 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="tb-btn" id="btn-back" hidden>&#8249;&nbsp;Tilbage</button>
+    <div class="tb-left">
+      <button class="tb-btn" id="btn-back" hidden>&#8249;&nbsp;Tilbage</button>
+      <button class="tb-btn" id="btn-menu">Oversigt</button>
+      <a class="sprog" id="tb-sprog" href="en/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>English</a>
+    </div>
     <span class="tb-title" id="tb-title">Værelse 123/124</span>
-    <button class="tb-btn" id="btn-menu">Oversigt</button>
+    <span></span>
   </div>
 </header>
 
@@ -867,7 +873,6 @@
   <!-- ===================== FORSIDE ===================== -->
   <section class="screen" id="start" data-title="Værelse 123/124">
     <div class="wrap">
-      <div class="sprogrk"><a class="sprog" href="en/" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>English</a></div>
       <div class="hero-frame">
         <img src="img/p1.jpg" alt="Sigurd står foran hovedindgangen til kollegiet og peger på døren">
         <div class="hero-cap">
@@ -930,7 +935,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
           </div>
         </div>
-        <p>Dørtelefonen sidder ved indgangen. Tast det ene nummer og tryk på klokken — det er lige meget hvilket, det ringer til vores mobil, så vi kan åbne fra hele verden.</p>
+        <p>Dørtelefonen sidder ved indgangen. Tast det ene nummer og tryk på klokken. Det ringer til vores mobil, så vi kan åbne fra hele verden.</p>
         <p style="color:rgba(255,255,255,.78);font-size:.9rem">Svarer vi ikke, så vent lidt. Der kommer nogen forbi ret hurtigt. Sig, at du skal besøge os på 123/124, eller gå bare med ind. Folk her er søde.</p>
       </div></div>
     </article>
@@ -1046,7 +1051,7 @@
       <div class="reel-body"><div class="wrapin">
         <span class="reel-chip">4 af 9 &middot; Badeværelset</span>
         <h2>Klud og viskestykke</h2>
-        <p>De hænger over kanten ind til bruseren, hvor pilen peger. Dem må du bruge, mens du bor her.</p>
+        <p>De hænger over kanten ind til bruseren, hvor pilen peger.</p>
       </div></div>
     </article>
 
@@ -1101,7 +1106,6 @@
   <!-- ===================== HJEMME / OVERSIGT ===================== -->
   <section class="screen" id="home" data-title="Oversigt">
     <div class="wrap">
-      <div class="sprogrk"><a class="sprog" href="en/#/home" hreflang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>English</a></div>
       <div class="collage" id="collage" aria-hidden="true"></div>
       <p class="eyebrow">Velkommen indenfor</p>
       <h1>Velkommen til vores hjem</h1>
@@ -1501,6 +1505,9 @@
     document.getElementById("tb-title").textContent = el.dataset.title || "Værelse 123";
     document.getElementById("btn-back").hidden = (id === "start");
     document.getElementById("btn-menu").hidden = (id === "home");
+    var sprog = document.getElementById("tb-sprog");
+    sprog.hidden = (id !== "start" && id !== "home");
+    sprog.setAttribute("href", id === "home" ? "en/#/home" : "en/");
 
     if (activeTour) {
       var i = card || 0;
