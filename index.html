@@ -352,6 +352,11 @@
     z-index: 2;
   }
   .reel-body .wrapin { width: 100%; max-width: var(--col); margin-inline: auto; display: flex; flex-direction: column; gap: .55rem; }
+  /* tegningen af dørene: ingen tekst må ligge oven på den */
+  .reel.tegning { height: 100vh; height: 100dvh; justify-content: flex-start; }
+  .reel.tegning > img:not(.reel-bg) { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 50%; margin-top: 4rem; }
+  .reel.tegning > .reel-body { flex: 0 0 auto; padding-top: .8rem; }
+
   .reel-chip {
     align-self: flex-start;
     font-size: .68rem;
@@ -911,7 +916,7 @@
     <article class="reel">
       <img src="img/p1.jpg" alt="Kollegiets hovedindgang set udefra">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">1 af 9 &middot; Find frem</span>
+        <span class="reel-chip">1 af 10 &middot; Find frem</span>
         <h2>Nørre Allé 75</h2>
         <p>Den store røde bygning ud til Fælledparken. Du skal ind ad hovedindgangen i midten, den med det lave trætag.</p>
         <a class="reel-link" href="https://www.google.com/maps/dir/?api=1&destination=Egmont%20H.%20Petersens%20Kollegium%2C%20N%C3%B8rre%20All%C3%A9%2075%2C%202100%20K%C3%B8benhavn%20%C3%98" target="_blank" rel="noopener noreferrer">
@@ -923,10 +928,19 @@
       </div></div>
     </article>
 
+    <article class="reel tegning">
+      <img loading="lazy" decoding="async" src="img/p31.jpg" alt="Tegning af forrummet: gå fra yderdøren ind ad døren til venstre, ikke ad den store dør lige frem">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">2 af 10 &middot; Indenfor</span>
+        <h2>Døren til venstre</h2>
+        <p>Når vi har lukket dig ind ad yderdøren, skal du ad døren til venstre &ndash; ikke den store dør lige frem.</p>
+      </div></div>
+    </article>
+
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p2.jpg" alt="Dørtelefonens panel i rustfrit stål med højttaler, display og tastatur">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">2 af 9 &middot; Ring på</span>
+        <span class="reel-chip">3 af 10 &middot; Ring på</span>
         <h2>Ring til os på dørtelefonen</h2>
         <div class="doerkald">
           <div class="dk-nr"><b>123</b><em>Sigurd</em></div>
@@ -936,6 +950,7 @@
           </div>
         </div>
         <p>Dørtelefonen sidder ved indgangen. Tast det ene nummer og tryk på klokken. Det ringer til vores mobil, så vi kan åbne fra hele verden.</p>
+        <p><b>Når vi har lukket dig ind: tag døren til venstre.</b></p>
         <p style="color:rgba(255,255,255,.78);font-size:.9rem">Svarer vi ikke, så vent lidt. Der kommer nogen forbi ret hurtigt. Sig, at du skal besøge os på 123/124, eller gå bare med ind. Folk her er søde.</p>
       </div></div>
     </article>
@@ -943,7 +958,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p3.jpg" alt="Forhallen med træpaneler og ternet gulv, en rød pil peger op ad en metalrampe">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">3 af 9 &middot; Indenfor</span>
+        <span class="reel-chip">4 af 10 &middot; Indenfor</span>
         <h2>Drej til venstre</h2>
         <p>Inde i forhallen drejer du til venstre og op — enten ad rampen eller trinnene ved siden af.</p>
         <p class="keys"><span><span class="dot red"></span><b>Rød pil</b> = følg denne vej</span></p>
@@ -953,7 +968,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p4.jpg" alt="Gang med ternet gulv og en rund søjle, rød pil peger fremad mod en dør">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">4 af 9 &middot; Gangen</span>
+        <span class="reel-chip">5 af 10 &middot; Gangen</span>
         <h2>Forbi søjlen</h2>
         <p>Lige ud ad den ternede gang, forbi den runde søjle. For enden til højre er en dør ved glasmuren. Den skal du igennem.</p>
       </div></div>
@@ -962,7 +977,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p5.jpg" alt="Trappeopgang med lysegrønne vægge, rød pil peger på en dør dækket af avisudklip">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">5 af 9 &middot; Trappen</span>
+        <span class="reel-chip">6 af 10 &middot; Trappen</span>
         <h2>Døren med avisudklippene</h2>
         <p>Du kommer ud ved en trappe. Vi bor i stuen, så du skal ind ad døren ved siden af, den der er dækket af avisudklip. Det er udklip, vi har fundet, som minder om vores køkken.</p>
       </div></div>
@@ -971,7 +986,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p7.jpg" alt="Væg med hvide, nummererede skabslåger, rød pil peger på ét skab">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">6 af 9 &middot; Skabene</span>
+        <span class="reel-chip">7 af 10 &middot; Skabene</span>
         <h2>Find nøglen i skabet</h2>
         <p>Du er på vores gang nu. Her hænger en række hvide skabe med numre på, og skab 123 er vores. Det er der, pilen peger.</p>
       </div></div>
@@ -980,16 +995,16 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p8.jpg" alt="Åbent skab med madvarer, en rød cirkel markerer en lille blå bøtte med låg">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">7 af 9 &middot; Nøglen</span>
+        <span class="reel-chip">8 af 10 &middot; Nøglen</span>
         <h2>I den blå bøtte</h2>
-        <p>Luk skab 123 op. Der gemmer sig en lille blå bøtte, som nøglen ligger i. Den skal samme sted hen, når du rejser.</p>
+        <p>Luk skab 123 op. Der gemmer sig en lille blå bøtte, som nøglen ligger i. På samme nøglebundt sidder nøglen til Ingas cykellås. Bundtet skal samme sted hen, når du rejser.</p>
       </div></div>
     </article>
 
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p6.jpg" alt="Gangen med værelsesdøre, rød pil lige frem og blå pil ind ad døren til højre">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">8 af 9 &middot; Vores gang</span>
+        <span class="reel-chip">9 af 10 &middot; Vores gang</span>
         <h2>Fælleskøkkenet og vores værelse</h2>
         <p>Vores værelse er det sidste værelse på højre hånd for enden af gangen. Den blå pil peger ind i fælleskøkkenet, som du kan bruge til at lave mad.</p>
         <p class="keys">
@@ -1002,7 +1017,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="img/p9.jpg" alt="Sigurd peger på nummerskiltet 123 på dørkarmen">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">9 af 9 &middot; Fremme</span>
+        <span class="reel-chip">10 af 10 &middot; Fremme</span>
         <h2>Dør 123/124</h2>
         <p>Vi bor på sidste værelse på højre hånd. Dørene ser ens ud, så kig efter tallet på karmen: 123. Luk op og smid tasken. Velkommen til!</p>
         <div class="reel-cta">
@@ -1170,11 +1185,11 @@
     </div>
   </section>
 
-  <section class="screen" id="d-cykel" data-title="Cyklen">
+  <section class="screen" id="d-cykel" data-title="Cyklerne">
     <div class="wrap stack">
       <p class="eyebrow">Mens du bor her</p>
-      <h1>Lån stationscyklen</h1>
-      <p class="lede">Lån den så meget, du har lyst til. Herfra er du i indre by på et kvarter.</p>
+      <h1>Lån vores cykler</h1>
+      <p class="lede">Lån dem så meget, du har lyst til. Herfra er du i indre by på et kvarter.</p>
 
       <h2 class="sub">Sådan finder du skuret</h2>
       <p>Gå ud ad hovedindgangen og ud over brostenspladsen. Cykelskuret er det lave træskur for enden, til venstre for der, hvor bilerne holder.</p>
@@ -1186,22 +1201,29 @@
       </div>
       <p class="muted">Porten åbnes, hvor pilen peger.</p>
 
-      <h2 class="sub">Cyklen med den grønne kasse</h2>
-      <p>Den røde cykel med en grøn Arla-kasse spændt fast bagpå. Den er svær at tage fejl af.</p>
-      <div class="shot">
-        <img loading="lazy" decoding="async" src="img/p20.jpg" alt="En rød cykel med en grøn plastikkasse spændt fast på bagagebæreren, parkeret i cykelskuret">
-      </div>
+      <h2 class="sub">Hvor står de?</h2>
+      <p>Når du kommer ind i cykelskuret, står de <b>lige til venstre</b>.</p>
+      <p class="muted">Skrevet 22. december 2026. Billederne herunder er taget udenfor.</p>
 
+      <h2 class="sub">Den sorte er Sigurds</h2>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="img/p32.jpg" alt="Sigurds sorte cykel med blå detaljer og bagagebærer">
+      </div>
       <div class="note">
         <span class="label">Kode til låsen</span>
         <p style="font-family:var(--serif);font-size:2rem;line-height:1;color:var(--door);font-variant-numeric:tabular-nums">1205</p>
-        <p class="muted">Ingas fødselsdag. Nem at huske.</p>
       </div>
 
-      <div class="note">
-        <span class="label">Lige en ting</span>
-        <p>Gearene virker ikke. Det er der ikke noget at gøre ved, og du kører på eget ansvar.</p>
+      <h2 class="sub">Den røde er Ingas</h2>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="img/p33.jpg" alt="Ingas rødorange Mustang-cykel med sort bagagebærer">
       </div>
+      <p>Nøglen til låsen sidder på samme nøglebundt som værelsesnøglen, i den blå bøtte i skab 123.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="img/p34.jpg" alt="Nøglen til Ingas cykellås i en hånd">
+      </div>
+
+      <p class="muted">Du kører på eget ansvar. Lås cyklen, når du stiller den fra dig.</p>
     </div>
   </section>
 
@@ -1252,7 +1274,8 @@
         <label class="check"><input type="checkbox" data-k="seng"><span class="ct">Tag sengetøjet af<span class="cs">Og læg det i den grå vasketøjskurv ved vinduet</span></span></label>
         <label class="check"><input type="checkbox" data-k="vindue"><span class="ct">Luk vinduerne og sluk lyset</span></label>
         <label class="check"><input type="checkbox" data-k="bog"><span class="ct">Skriv en hilsen i gæstebogen<span class="cs">Vi vil se frem til at læse den — kort som lang</span></span></label>
-        <label class="check"><input type="checkbox" data-k="noegle"><span class="ct">Læg nøglen tilbage i den blå bøtte<span class="cs">I skab 123 — præcis hvor du fandt den</span></span></label>
+        <label class="check"><input type="checkbox" data-k="cykel"><span class="ct">Stil cyklen i skuret og lås den<span class="cs">Hvis du har lånt en</span></span></label>
+        <label class="check"><input type="checkbox" data-k="noegle"><span class="ct">Læg nøglebundtet tilbage i den blå bøtte<span class="cs">I skab 123 — præcis hvor du fandt den</span></span></label>
       </div>
 
       <button class="btn btn-ghost" id="btn-reset">Nulstil listen</button>
@@ -1351,7 +1374,7 @@
 
   var DOCS = [
     { id: "d-koekken",    ic: "gryde",   title: "Køkkenet",        sub: "Vores skuffer, hylde og opvask" },
-    { id: "d-cykel",      ic: "cykel",   title: "Cyklen",          sub: "Kode 1205 — lån den bare" },
+    { id: "d-cykel",      ic: "cykel",   title: "Cyklerne",        sub: "Lige til venstre i cykelskuret" },
     { id: "d-kaelder",    ic: "vask",    title: "Kælderen",        sub: "Vaskerum, tørrerum, skrald og gratis tøj" },
     { id: "d-faq",        ic: "spoerg",  title: "Løst og fast",    sub: "Det folk plejer at spørge om" },
     { id: "d-bestik",     ic: "glas",    title: "Inga og mine svagheder", sub: "Hvis du gerne vil med noget" },
@@ -1361,12 +1384,12 @@
   var EKSTRA = [];
 
   var INDEX = [
-    { t: "Nøglen",              s: "Den blå bøtte i skab 123",              go: "tour", card: 6, k: "nøgle nogle key bøtte blå skab 123 lås ind" },
-    { t: "Skab 123",            s: "Vores skab på gangen",                    go: "tour", card: 5, k: "skab 123 skabe låge nøgle havregryn opbevaring" },
+    { t: "Nøglen",              s: "Den blå bøtte i skab 123",              go: "tour", card: 7, k: "nøgle nogle key bøtte blå skab 123 lås ind" },
+    { t: "Skab 123",            s: "Vores skab på gangen",                    go: "tour", card: 6, k: "skab 123 skabe låge nøgle havregryn opbevaring" },
     { t: "Tørvarer",            s: "I skab 123 på gangen",                    go: "d-koekken",     k: "tørvarer havregryn pasta ris mel mad morgenmad skab 123 spisekammer" },
-    { t: "Ring på",             s: "Tast 123 på dørtelefonen",              go: "tour", card: 1, k: "ringe på dørtelefon dortelefon klokke ind kode nummer 123 124 sigurd inga låst ude" },
+    { t: "Ring på",             s: "Tast 123 på dørtelefonen",              go: "tour", card: 2, k: "ringe på dørtelefon dortelefon klokke ind kode nummer 123 124 sigurd inga låst ude" },
     { t: "Adressen",            s: "Nørre Allé 75, 2100 København Ø",       go: "tour", card: 0, k: "adresse vej rute metro bus vibenshus find frem kort" },
-    { t: "Vejen til værelset",  s: "Ni billeder fra døren og ind",          go: "tour", card: 2, k: "vej rute gang trappe rampe søjle dør 123 hvor stuen stueetagen avisudklip" },
+    { t: "Vejen til værelset",  s: "Ti billeder fra døren og ind",          go: "tour", card: 3, k: "vej rute gang trappe rampe søjle dør 123 hvor stuen stueetagen avisudklip" },
     { t: "Vasketøjskurven",     s: "Den grå puf ved vinduet",               go: "d-afrejse",    k: "vasketøj kurv sengetøj lagen dyne pude puf seng snavset" },
     { t: "Skraldespanden",      s: "Papirkurv og lukket spand",             go: "tour2", card: 6, k: "skrald affald sortering pap papir mad kompost spand" },
     { t: "Vores hylde i køleskabet", s: "Øverste hylde i køleskab 3",         go: "d-koekken",    k: "køleskab kol mad hylde spise morgenmad havregryn skab" },
@@ -1379,7 +1402,7 @@
     { t: "Støvsuger",           s: "I skyllerummet på vores gang",          go: "d-afrejse",    k: "støvsuger støvsuge gulv suge rengøring skyllerum" },
     { t: "Strygejern og strygebræt", s: "I skyllerummet på vores gang",     go: "d-afrejse",    k: "stryge strygejern strygebræt tøj skjorte krøllet skyllerum" },
     { t: "Ekstra toiletpapir",  s: "I skyllerummet på vores gang",          go: "d-afrejse",    k: "toiletpapir wc papir rulle toilet løbet tør skyllerum" },
-    { t: "Cyklen",              s: "I cykelskuret — kode 1205",             go: "d-cykel",      k: "cykel cykle transport lån hjul lås kode 1205 skur cykelskur gear" },
+    { t: "Cyklerne",            s: "Lige til venstre i cykelskuret",          go: "d-cykel",      k: "cykel cykle transport lån hjul lås kode 1205 skur cykelskur sort rød sigurds ingas nøgle" },
     { t: "Vaskerum og tørrerum", s: "I kælderen — kræver nøglebrik",        go: "d-kaelder",    k: "vask vaskerum vaskemaskine tørretumbler tørrerum tøjvask kælder nøglebrik vaske tøj elevator" },
     { t: "Gratis tøj",          s: "Ved siden af vaskerummet i kælderen",   go: "d-kaelder",    k: "tøj gratis fri afbenyttelse bunke kælder genbrug" },
     { t: "Mere skrald",         s: "Containerne står i kælderen",           go: "d-kaelder",    k: "skrald affald container papir pap kælder sortering storskrald flasker pant glas elevator trappe" },
@@ -1460,7 +1483,7 @@
   });
 
   var tourList = document.getElementById("home-tour");
-  tourList.appendChild(makeItem("rute", "Fra hoveddøren til værelset", "Ni billeder fra gaden og ind", "tour"));
+  tourList.appendChild(makeItem("rute", "Fra hoveddøren til værelset", "Ti billeder fra gaden og ind", "tour"));
   tourList.appendChild(makeItem("hjem", "Rundvisning i lejligheden", "Otte billeder fra gangen til sengen", "tour2"));
 
   var WISH = [

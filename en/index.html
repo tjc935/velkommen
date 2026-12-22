@@ -352,6 +352,11 @@
     z-index: 2;
   }
   .reel-body .wrapin { width: 100%; max-width: var(--col); margin-inline: auto; display: flex; flex-direction: column; gap: .55rem; }
+  /* tegningen af dørene: ingen tekst må ligge oven på den */
+  .reel.tegning { height: 100vh; height: 100dvh; justify-content: flex-start; }
+  .reel.tegning > img:not(.reel-bg) { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 50%; margin-top: 4rem; }
+  .reel.tegning > .reel-body { flex: 0 0 auto; padding-top: .8rem; }
+
   .reel-chip {
     align-self: flex-start;
     font-size: .68rem;
@@ -911,7 +916,7 @@
     <article class="reel">
       <img src="../img/p1.jpg" alt="The main entrance seen from outside">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">1 of 9 &middot; Getting there</span>
+        <span class="reel-chip">1 of 10 &middot; Getting there</span>
         <h2>Nørre Allé 75</h2>
         <p>The big red building facing Fælledparken. You want the main entrance in the middle, the one with the low wooden roof.</p>
         <a class="reel-link" href="https://www.google.com/maps/dir/?api=1&destination=Egmont%20H.%20Petersens%20Kollegium%2C%20N%C3%B8rre%20All%C3%A9%2075%2C%202100%20K%C3%B8benhavn%20%C3%98" target="_blank" rel="noopener noreferrer">
@@ -923,10 +928,19 @@
       </div></div>
     </article>
 
+    <article class="reel tegning">
+      <img loading="lazy" decoding="async" src="../img/p31en.jpg" alt="Drawing of the porch: from the outer door take the door on the left, not the big door straight ahead">
+      <div class="reel-body"><div class="wrapin">
+        <span class="reel-chip">2 of 10 &middot; Inside</span>
+        <h2>The door on the left</h2>
+        <p>Once we&rsquo;ve buzzed you through the outer door, take the door on the left &ndash; not the big door straight ahead.</p>
+      </div></div>
+    </article>
+
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p2.jpg" alt="The stainless steel door phone panel with speaker, display and keypad">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">2 of 9 &middot; Ring the bell</span>
+        <span class="reel-chip">3 of 10 &middot; Ring the bell</span>
         <h2>Call us on the door phone</h2>
         <div class="doerkald">
           <div class="dk-nr"><b>123</b><em>Sigurd</em></div>
@@ -936,6 +950,7 @@
           </div>
         </div>
         <p>The door phone is right by the entrance. Type either number and press the bell. It rings our mobile, so we can let you in from anywhere in the world.</p>
+        <p><b>Once we&rsquo;ve let you in: take the door on the left.</b></p>
         <p style="color:rgba(255,255,255,.78);font-size:.9rem">If we don&rsquo;t answer, just wait a moment. Someone comes along fairly quickly. Say you&rsquo;re visiting us in 123/124, or simply walk in with them. People here are kind.</p>
       </div></div>
     </article>
@@ -943,7 +958,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p3.jpg" alt="The entrance hall with wood panelling and a chequered floor, a red arrow pointing up a metal ramp">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">3 of 9 &middot; Inside</span>
+        <span class="reel-chip">4 of 10 &middot; Inside</span>
         <h2>Turn left</h2>
         <p>Once inside the entrance hall, turn left and go up — either the ramp or the steps beside it.</p>
         <p class="keys"><span><span class="dot red"></span><b>Red arrow</b> = go this way</span></p>
@@ -953,7 +968,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p4.jpg" alt="A corridor with a chequered floor and a round pillar, a red arrow pointing ahead towards a door">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">4 of 9 &middot; The corridor</span>
+        <span class="reel-chip">5 of 10 &middot; The corridor</span>
         <h2>Past the pillar</h2>
         <p>Straight down the chequered corridor, past the round pillar. At the far end on the right there&rsquo;s a door by the glass wall. That&rsquo;s the one you go through.</p>
       </div></div>
@@ -962,7 +977,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p5.jpg" alt="A stairwell with pale green walls, a red arrow pointing at a door covered in newspaper cuttings">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">5 of 9 &middot; The stairs</span>
+        <span class="reel-chip">6 of 10 &middot; The stairs</span>
         <h2>The door covered in newspaper cuttings</h2>
         <p>You come out by a staircase. We live on the ground floor, so take the door next to it — the one covered in newspaper cuttings. They&rsquo;re clippings we&rsquo;ve collected that remind us of our kitchen.</p>
       </div></div>
@@ -971,7 +986,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p7.jpg" alt="A wall of white numbered cupboard doors, a red arrow pointing at one of them">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">6 of 9 &middot; The cupboards</span>
+        <span class="reel-chip">7 of 10 &middot; The cupboards</span>
         <h2>Find the key in our cupboard</h2>
         <p>You&rsquo;re on our corridor now. A row of white cupboards hangs here, each with a number, and 123 is ours. That&rsquo;s where the arrow points.</p>
       </div></div>
@@ -980,16 +995,16 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p8.jpg" alt="An open cupboard with food, a red circle marking a small blue tub with a lid">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">7 of 9 &middot; The key</span>
+        <span class="reel-chip">8 of 10 &middot; The key</span>
         <h2>Inside the little blue tub</h2>
-        <p>Open cupboard 123. Tucked inside is a small blue tub with the key in it. It goes back in the same place when you leave.</p>
+        <p>Open cupboard 123. Tucked inside is a small blue tub with the key in it. The key to Inga&rsquo;s bike lock is on the same ring. It all goes back in the same place when you leave.</p>
       </div></div>
     </article>
 
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p6.jpg" alt="The corridor with room doors, a red arrow straight ahead and a blue arrow into the door on the right">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">8 of 9 &middot; Our corridor</span>
+        <span class="reel-chip">9 of 10 &middot; Our corridor</span>
         <h2>The shared kitchen and our room</h2>
         <p>Our room is the last one on the right at the end of the corridor. The blue arrow points into the shared kitchen, which you&rsquo;re welcome to cook in.</p>
         <p class="keys">
@@ -1002,7 +1017,7 @@
     <article class="reel">
       <img loading="lazy" decoding="async" src="../img/p9.jpg" alt="Sigurd pointing at the number plate 123 on the door frame">
       <div class="reel-body"><div class="wrapin">
-        <span class="reel-chip">9 of 9 &middot; Arrived</span>
+        <span class="reel-chip">10 of 10 &middot; Arrived</span>
         <h2>Door 123/124</h2>
         <p>We&rsquo;re in the last room on the right. The doors all look alike, so look for the number on the frame: 123. Unlock it and drop your bag. Welcome!</p>
         <div class="reel-cta">
@@ -1170,11 +1185,11 @@
     </div>
   </section>
 
-  <section class="screen" id="d-cykel" data-title="The bike">
+  <section class="screen" id="d-cykel" data-title="The bikes">
     <div class="wrap stack">
       <p class="eyebrow">While you&rsquo;re here</p>
-      <h1>Borrow the bike</h1>
-      <p class="lede">Borrow it as much as you like. From here you&rsquo;re in the city centre in a quarter of an hour.</p>
+      <h1>Borrow our bikes</h1>
+      <p class="lede">Borrow them as much as you like. From here you&rsquo;re in the city centre in a quarter of an hour.</p>
 
       <h2 class="sub">Finding the bike shed</h2>
       <p>Head out of the main entrance and across the cobbled yard. The bike shed is the low wooden one at the far end, to the left of where the cars park.</p>
@@ -1186,22 +1201,29 @@
       </div>
       <p class="muted">The gate opens where the arrow points.</p>
 
-      <h2 class="sub">The bike with the green crate</h2>
-      <p>The red bike with a green milk crate strapped to the back. Hard to mistake for another.</p>
-      <div class="shot">
-        <img loading="lazy" decoding="async" src="../img/p20.jpg" alt="A red bike with a green plastic crate strapped to the rack, parked in the bike shed">
-      </div>
+      <h2 class="sub">Where are they?</h2>
+      <p>As you come into the bike shed, they&rsquo;re <b>immediately on the left</b>.</p>
+      <p class="muted">Written 22 December 2026. The photos below were taken outside.</p>
 
+      <h2 class="sub">The black one is Sigurd&rsquo;s</h2>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p32.jpg" alt="Sigurd&rsquo;s black bike with blue details and a rear rack">
+      </div>
       <div class="note">
         <span class="label">Lock code</span>
         <p style="font-family:var(--serif);font-size:2rem;line-height:1;color:var(--door);font-variant-numeric:tabular-nums">1205</p>
-        <p class="muted">Inga&rsquo;s birthday. Easy to remember.</p>
       </div>
 
-      <div class="note">
-        <span class="label">One thing</span>
-        <p>The gears don&rsquo;t work. Nothing to be done about it, and you ride at your own risk.</p>
+      <h2 class="sub">The red one is Inga&rsquo;s</h2>
+      <div class="shot wide">
+        <img loading="lazy" decoding="async" src="../img/p33.jpg" alt="Inga&rsquo;s red-orange Mustang bike with a black rack">
       </div>
+      <p>The key to the lock is on the same key ring as the room key, in the blue tub in cupboard 123.</p>
+      <div class="shot">
+        <img loading="lazy" decoding="async" src="../img/p34.jpg" alt="The key to Inga&rsquo;s bike lock in a hand">
+      </div>
+
+      <p class="muted">You ride at your own risk. Lock the bike when you leave it.</p>
     </div>
   </section>
 
@@ -1252,7 +1274,8 @@
         <label class="check"><input type="checkbox" data-k="seng"><span class="ct">Strip the bed<span class="cs">And put the linen in the grey basket by the window</span></span></label>
         <label class="check"><input type="checkbox" data-k="vindue"><span class="ct">Close the windows and turn off the lights</span></label>
         <label class="check"><input type="checkbox" data-k="bog"><span class="ct">Write us a note in the guest book<span class="cs">We&rsquo;ll look forward to reading it — long or short</span></span></label>
-        <label class="check"><input type="checkbox" data-k="noegle"><span class="ct">Put the key back in the blue tub<span class="cs">In cupboard 123 — exactly where you found it</span></span></label>
+        <label class="check"><input type="checkbox" data-k="cykel"><span class="ct">Put the bike back in the shed and lock it<span class="cs">If you borrowed one</span></span></label>
+        <label class="check"><input type="checkbox" data-k="noegle"><span class="ct">Put the key ring back in the blue tub<span class="cs">In cupboard 123 — exactly where you found it</span></span></label>
       </div>
 
       <button class="btn btn-ghost" id="btn-reset">Clear the list</button>
@@ -1351,7 +1374,7 @@
 
   var DOCS = [
     { id: "d-koekken",    ic: "gryde",   title: "The kitchen",     sub: "Our drawers, our shelf, washing up" },
-    { id: "d-cykel",      ic: "cykel",   title: "The bike",        sub: "Code 1205 — borrow it freely" },
+    { id: "d-cykel",      ic: "cykel",   title: "The bikes",       sub: "Immediately left in the bike shed" },
     { id: "d-kaelder",    ic: "vask",    title: "The basement",    sub: "Laundry, drying room, rubbish, free clothes" },
     { id: "d-faq",        ic: "spoerg",  title: "Odds and ends",   sub: "What people usually ask" },
     { id: "d-bestik",     ic: "glas",    title: "What we can't say no to", sub: "If you want to bring something" },
@@ -1361,12 +1384,12 @@
   var EKSTRA = [];
 
   var INDEX = [
-    { t: "The key",              s: "The blue tub in cupboard 123",              go: "tour", card: 6, k: "key nogle noegle blue tub cupboard 123 lock unlock get in" },
-    { t: "Cupboard 123",            s: "Our cupboard in the corridor",                    go: "tour", card: 5, k: "cupboard 123 cabinet locker key oats storage" },
+    { t: "The key",              s: "The blue tub in cupboard 123",              go: "tour", card: 7, k: "key nogle noegle blue tub cupboard 123 lock unlock get in" },
+    { t: "Cupboard 123",            s: "Our cupboard in the corridor",                    go: "tour", card: 6, k: "cupboard 123 cabinet locker key oats storage" },
     { t: "Dry goods",            s: "In cupboard 123 in the corridor",                    go: "d-koekken",     k: "dry goods oats pasta rice flour food breakfast cupboard 123 pantry" },
-    { t: "Ringing the bell",             s: "Type 123 on the door phone",              go: "tour", card: 1, k: "ring bell door phone doorbell entry code number 123 124 sigurd inga locked out buzz" },
+    { t: "Ringing the bell",             s: "Type 123 on the door phone",              go: "tour", card: 2, k: "ring bell door phone doorbell entry code number 123 124 sigurd inga locked out buzz" },
     { t: "The address",            s: "Nørre Allé 75, 2100 København Ø",       go: "tour", card: 0, k: "address way route metro bus vibenshus directions map find" },
-    { t: "The way to the room",  s: "Nine pictures from the door in",          go: "tour", card: 2, k: "way route corridor stairs ramp pillar door 123 where ground floor cuttings" },
+    { t: "The way to the room",  s: "Ten pictures from the door in",          go: "tour", card: 3, k: "way route corridor stairs ramp pillar door 123 where ground floor cuttings" },
     { t: "The laundry basket",     s: "The grey pouffe by the window",               go: "d-afrejse",    k: "laundry basket bed linen sheets duvet pillow pouffe bed dirty washing" },
     { t: "The bin",      s: "Wastepaper basket and lidded bin",             go: "tour2", card: 6, k: "rubbish bin waste sorting cardboard paper food compost trash" },
     { t: "Our shelf in the fridge", s: "Top shelf of fridge 3",         go: "d-koekken",    k: "fridge refrigerator food shelf eat breakfast oats cupboard cold" },
@@ -1379,7 +1402,7 @@
     { t: "Vacuum cleaner",           s: "In the utility room on our corridor",          go: "d-afrejse",    k: "vacuum cleaner hoover floor clean utility room" },
     { t: "Iron and ironing board", s: "In the utility room on our corridor",     go: "d-afrejse",    k: "iron ironing board clothes shirt creased utility room" },
     { t: "Spare toilet paper",  s: "In the utility room on our corridor",          go: "d-afrejse",    k: "toilet paper loo roll run out utility room" },
-    { t: "The bike",              s: "In the bike shed — code 1205",             go: "d-cykel",      k: "bike bicycle cycle transport borrow wheel lock code 1205 shed gears" },
+    { t: "The bikes",             s: "Immediately left in the bike shed",          go: "d-cykel",      k: "bike bicycle cycle transport borrow wheel lock code 1205 shed black red sigurd inga key" },
     { t: "Laundry and drying room", s: "In the basement — needs the key fob",        go: "d-kaelder",    k: "washing machine laundry room tumble dryer drying room wash clothes basement key fob lift" },
     { t: "Free clothes",          s: "Next to the laundry room in the basement",   go: "d-kaelder",    k: "clothes free take pile basement second hand" },
     { t: "More rubbish",         s: "The bins are in the basement",           go: "d-kaelder",    k: "rubbish waste bin container paper cardboard basement sorting bottles glass lift stairs" },
@@ -1460,7 +1483,7 @@
   });
 
   var tourList = document.getElementById("home-tour");
-  tourList.appendChild(makeItem("rute", "From the front door to the room", "Nine pictures from the street in", "tour"));
+  tourList.appendChild(makeItem("rute", "From the front door to the room", "Ten pictures from the street in", "tour"));
   tourList.appendChild(makeItem("hjem", "Tour of the flat", "Nine pictures from the hallway to the bed", "tour2"));
 
   var WISH = [
