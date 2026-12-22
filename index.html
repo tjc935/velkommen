@@ -354,7 +354,7 @@
   .reel-body .wrapin { width: 100%; max-width: var(--col); margin-inline: auto; display: flex; flex-direction: column; gap: .55rem; }
   /* tegningen af dørene: ingen tekst må ligge oven på den */
   .reel.tegning { height: 100vh; height: 100dvh; justify-content: flex-start; }
-  .reel.tegning > img:not(.reel-bg) { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 50%; margin-top: 4rem; }
+  .reel.tegning > img:not(.reel-bg) { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 50%; margin-top: 4rem; left: auto; transform: none; }
   .reel.tegning > .reel-body { flex: 0 0 auto; padding-top: .8rem; }
 
   .reel-chip {
@@ -414,21 +414,10 @@
     text-transform: uppercase;
     color: rgba(255,255,255,.82);
   }
-  .dk-klokke {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 .1rem;
-  }
-  .dk-klokke svg {
-    width: 1.7rem;
-    height: 1.7rem;
-    stroke: rgba(255,255,255,.7);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
+  .dk-nr b svg {
+    display: inline-block; vertical-align: -.1em; margin-left: .35rem;
+    width: 1.5rem; height: 1.5rem; stroke: rgba(255,255,255,.85);
+    stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round;
   }
 
 
@@ -943,11 +932,8 @@
         <span class="reel-chip">3 af 10 &middot; Ring på</span>
         <h2>Ring til os på dørtelefonen</h2>
         <div class="doerkald">
-          <div class="dk-nr"><b>123</b><em>Sigurd</em></div>
-          <div class="dk-nr"><b>124</b><em>Inga</em></div>
-          <div class="dk-klokke">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
-          </div>
+          <div class="dk-nr"><b>123<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg></b><em>Sigurd</em></div>
+          <div class="dk-nr"><b>124<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg></b><em>Inga</em></div>
         </div>
         <p>Dørtelefonen sidder ved indgangen. Tast det ene nummer og tryk på klokken. Det ringer til vores mobil, så vi kan åbne fra hele verden.</p>
         <p><b>Når vi har lukket dig ind: tag døren til venstre.</b></p>
